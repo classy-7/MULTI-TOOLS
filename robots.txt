@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://YOUR_DOMAIN/sitemap.xml
+Sitemap: https://free-utility-tools27.netlify.app/sitemap.xml
 
 # Allow search engines to crawl assets for better page rendering
 Allow: /js/

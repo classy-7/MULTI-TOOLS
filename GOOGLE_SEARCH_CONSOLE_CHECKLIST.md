@@ -48,24 +48,44 @@ Before deploying, use Find & Replace to update all instances of `YOUR_DOMAIN`:
 - ✅ index.html
 - ✅ All 27 tool files in /tools/
 
-### Step 2: Deploy to Hosting
-- Upload all files to your web server
-- Ensure files are accessible via HTTPS (recommended for SEO)
-- Test that all pages load correctly
+### Step 2: Deploy to Netlify
+Since this is a static HTML/CSS/JS site, Netlify doesn't need build settings:
 
-### Step 3: Submit to Google Search Console
+**On the Netlify Build Settings page:**
+- ✅ Leave "Base directory" **empty** (your files are in root)
+- ✅ Leave "Build command" **empty** (no build needed)
+- ✅ Set "Publish directory" to **.** (current directory) or leave empty
+- ✅ Leave "Functions directory" **empty**
+- ✅ Click "Deploy site"
+
+**After deployment:**
+- Your site will get a live URL (e.g., `free-utility-tools27.netlify.app`)
+- HTTPS is automatically enabled ✅
+- Test all pages load correctly at your live URL
+
+### Step 3: Set Up Custom Domain (Optional but Recommended)
+1. Purchase a domain (Namecheap, GoDaddy, etc.)
+2. In Netlify > Site settings > Domain management
+3. Add your custom domain and follow DNS setup instructions
+4. Once DNS is set up, your site will be at `https://yourdomain.com`
+
+### Step 4: Submit to Google Search Console
 1. Go to [Google Search Console](https://search.google.com/search-console)
-2. Add your property (select your domain)
-3. Verify ownership (follow Google's verification steps)
+2. Add your property (use your Netlify domain or custom domain)
+3. Verify ownership:
+   - Option A: Add DNS record (if you own the domain)
+   - Option B: Upload HTML file to root (Netlify makes this easy)
+   - Option C: Add meta tag to your index.html
 4. Submit your sitemap:
    - Go to Sitemaps section
    - Add: `https://yourdomain.com/sitemap.xml`
 5. Check robots.txt in Console > Settings
 
-### Step 4: Monitor & Wait
+### Step 5: Monitor & Wait
 - Google will crawl your sitemap
 - Indexing typically begins within 24-48 hours
 - Check Search Console regularly for crawl errors
+- Use Netlify Analytics to monitor traffic
 
 ---
 
