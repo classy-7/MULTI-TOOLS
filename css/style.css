@@ -699,6 +699,77 @@ textarea.form-control {
     color: #721c24;
 }
 
+/* ============================================ */
+/* AD CONTAINER STYLES - FOR GOOGLE ADSENSE    */
+/* ============================================ */
+
+.ad-container {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+}
+
+.ad-container.ad-banner {
+    min-height: 100px;
+    margin: 2rem 0;
+}
+
+.ad-container.ad-medium-rect {
+    max-width: 336px;
+    min-height: 280px;
+}
+
+.ad-container.ad-skyscraper {
+    max-width: 160px;
+    min-height: 600px;
+}
+
+.ad-label {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    font-size: 0.75rem;
+    color: #999;
+    background: white;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.ad-placeholder {
+    text-align: center;
+    color: #999;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Responsive Ad Sizes */
+@media (max-width: 768px) {
+    .ad-container.ad-banner {
+        min-height: 90px;
+    }
+    
+    .ad-container.ad-medium-rect {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ad-container {
+        margin: 1rem 0;
+        min-height: 80px;
+    }
+    
+    .ad-container.ad-banner {
+        min-height: auto;
+    }
+}
+
 .alert-info {
     background-color: #d1ecf1;
     border: 1px solid #bee5eb;
