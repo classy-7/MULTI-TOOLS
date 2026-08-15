@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter - Free Online Word Count Tool</title>
+    <meta name="description" content="Free online word counter tool. Count words in real-time with instant results. Perfect for essays, articles, and documents.">
+    <meta name="keywords" content="word counter, word count tool, online word counter, free word counter, text analysis">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/word-counter.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Word Counter</h1>
+            <p>Count words in real-time with instant results</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="text-input">Enter or paste your text:</label>
+                <textarea 
+                    id="text-input" 
+                    class="form-control" 
+                    placeholder="Start typing or paste your text here to count words..."
+                    rows="10"
+                    autofocus
+                ></textarea>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="clearText()">Clear Text</button>
+                <button class="btn btn-secondary" onclick="copyText()">Copy Text</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Word Count Results</h3>
+                <div class="result-item">
+                    <span class="result-label">Total Words:</span>
+                    <span class="result-value" id="word-count">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Characters (with spaces):</span>
+                    <span class="result-value" id="char-count">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Characters (no spaces):</span>
+                    <span class="result-value" id="char-count-no-spaces">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Sentences:</span>
+                    <span class="result-value" id="sentence-count">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Paragraphs:</span>
+                    <span class="result-value" id="paragraph-count">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Reading Time:</span>
+                    <span class="result-value" id="reading-time">0 min</span>
+                </div>
+            </div>
+
+            <div class="result-box mt-3">
+                <h3>Text Statistics</h3>
+                <div class="result-item">
+                    <span class="result-label">Average Word Length:</span>
+                    <span class="result-value" id="avg-word-length">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Longest Word:</span>
+                    <span class="result-value" id="longest-word">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Shortest Word:</span>
+                    <span class="result-value" id="shortest-word">-</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Word Counter functionality
+        const textInput = document.getElementById('text-input');
+        const wordCountEl = document.getElementById('word-count');
+        const charCountEl = document.getElementById('char-count');
+        const charCountNoSpacesEl = document.getElementById('char-count-no-spaces');
+        const sentenceCountEl = document.getElementById('sentence-count');
+        const paragraphCountEl = document.getElementById('paragraph-count');
+        const readingTimeEl = document.getElementById('reading-time');
+        const avgWordLengthEl = document.getElementById('avg-word-length');
+        const longestWordEl = document.getElementById('longest-word');
+        const shortestWordEl = document.getElementById('shortest-word');
+
+        // Debounced update function for better performance
+        const updateStats = Utils.debounce(function() {
+            const text = textInput.value;
+            
+            // Basic counts
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+            const wordCount = words.length;
+            const charCount = text.length;
+            const charCountNoSpaces = text.replace(/\s/g, '').length;
+            
+            // Sentence count (simplified - looks for . ! ?)
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+            const sentenceCount = sentences.length;
+            
+            // Paragraph count
+            const paragraphs = text.split(/\n\n+/).filter(p => p.trim().length > 0);
+            const paragraphCount = paragraphs.length;
+            
+            // Reading time (average 200 words per minute)
+            const readingTime = Math.ceil(wordCount / 200);
+            
+            // Word statistics
+            let avgWordLength = 0;
+            let longestWord = '-';
+            let shortestWord = '-';
+            
+            if (words.length > 0) {
+                const totalWordLength = words.reduce((sum, word) => sum + word.length, 0);
+                avgWordLength = (totalWordLength / words.length).toFixed(1);
+                
+                // Clean words for comparison (remove punctuation)
+                const cleanWords = words.map(word => word.replace(/[^a-zA-Z0-9]/g, ''));
+                const validWords = cleanWords.filter(word => word.length > 0);
+                
+                if (validWords.length > 0) {
+                    longestWord = validWords.reduce((a, b) => a.length > b.length ? a : b);
+                    shortestWord = validWords.reduce((a, b) => a.length < b.length ? a : b);
+                }
+            }
+            
+            // Update display
+            wordCountEl.textContent = Utils.formatNumber(wordCount);
+            charCountEl.textContent = Utils.formatNumber(charCount);
+            charCountNoSpacesEl.textContent = Utils.formatNumber(charCountNoSpaces);
+            sentenceCountEl.textContent = Utils.formatNumber(sentenceCount);
+            paragraphCountEl.textContent = Utils.formatNumber(paragraphCount);
+            readingTimeEl.textContent = `${Utils.formatNumber(readingTime)} min`;
+            avgWordLengthEl.textContent = avgWordLength;
+            longestWordEl.textContent = longestWord;
+            shortestWordEl.textContent = shortestWord;
+        }, 300);
+
+        // Event listener for real-time updates
+        textInput.addEventListener('input', updateStats);
+
+        // Clear text function
+        function clearText() {
+            textInput.value = '';
+            updateStats();
+            Utils.showNotification('Text cleared successfully', 'success');
+        }
+
+        // Copy text function
+        async function copyText() {
+            const text = textInput.value;
+            if (!text.trim()) {
+                Utils.showNotification('No text to copy', 'error');
+                return;
+            }
+            
+            const success = await Utils.copyToClipboard(text);
+            if (success) {
+                Utils.showNotification('Text copied to clipboard', 'success');
+            } else {
+                Utils.showNotification('Failed to copy text', 'error');
+            }
+        }
+
+        // Load saved text if exists
+        window.addEventListener('load', function() {
+            const savedText = localStorage.getItem('word-counter-text');
+            if (savedText) {
+                textInput.value = savedText;
+                updateStats();
+            }
+        });
+
+        // Save text to localStorage
+        textInput.addEventListener('input', function() {
+            localStorage.setItem('word-counter-text', textInput.value);
+        });
+
+        // Initial update
+        updateStats();
+    </script>
+</body>
+</html>

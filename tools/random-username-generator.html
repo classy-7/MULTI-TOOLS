@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Username Generator - Free Online Username Creator</title>
+    <meta name="description" content="Free online random username generator. Create unique usernames for gaming, social media, and websites. Customizable options available.">
+    <meta name="keywords" content="random username generator, username creator, unique username, gaming username, social media username, online username generator">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/random-username-generator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Random Username Generator</h1>
+            <p>Generate unique usernames for gaming, social media, and websites</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="username-length">Username Length:</label>
+                <input 
+                    type="range" 
+                    id="username-length" 
+                    class="form-control" 
+                    min="4" 
+                    max="20" 
+                    value="8"
+                >
+                <div class="range-value">
+                    <span id="length-value">8</span> characters
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Username Style:</label>
+                <div class="style-options">
+                    <label class="radio-label">
+                        <input type="radio" name="style" value="random" checked>
+                        <span>Random Letters</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="style" value="word">
+                        <span>Word Based</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="style" value="leet">
+                        <span>Leet Speak</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="style" value="mixed">
+                        <span>Mixed Style</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Include Options:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="include-numbers" checked>
+                        <span>Include Numbers</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="include-symbols">
+                        <span>Include Symbols (_ -)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="capitalize">
+                        <span>Capitalize First Letter</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="avoid-similar">
+                        <span>Avoid Similar Characters (0, O, l, 1)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="prefix">Prefix (Optional):</label>
+                <input 
+                    type="text" 
+                    id="prefix" 
+                    class="form-control" 
+                    placeholder="e.g., Mr, Dr, Pro"
+                    maxlength="10"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="suffix">Suffix (Optional):</label>
+                <input 
+                    type="text" 
+                    id="suffix" 
+                    class="form-control" 
+                    placeholder="e.g., 2024, Pro, X"
+                    maxlength="10"
+                >
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="generateUsernames()">Generate Usernames</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Generated Usernames</h3>
+                <div id="username-list" class="username-list">
+                    <p class="text-center text-muted">Click "Generate Usernames" to create unique usernames</p>
+                </div>
+                <div class="button-group">
+                    <button class="btn" onclick="copyAllUsernames()">Copy All</button>
+                    <button class="btn btn-secondary" onclick="regenerateUsernames()">Regenerate</button>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Username Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Generated:</span>
+                        <span class="stat-value" id="total-generated">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Average Length:</span>
+                        <span class="stat-value" id="avg-length">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">With Numbers:</span>
+                        <span class="stat-value" id="with-numbers">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">With Symbols:</span>
+                        <span class="stat-value" id="with-symbols">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Username Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Unique & Memorable:</span>
+                        <span class="tip-text">Choose usernames that are easy to remember but hard to guess</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Platform Specific:</span>
+                        <span class="tip-text">Check platform requirements for username length and characters</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Professional:</span>
+                        <span class="tip-text">Use professional usernames for business accounts</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Availability:</span>
+                        <span class="tip-text">Check username availability across multiple platforms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const usernameLength = document.getElementById('username-length');
+        const lengthValue = document.getElementById('length-value');
+        const prefix = document.getElementById('prefix');
+        const suffix = document.getElementById('suffix');
+        const usernameList = document.getElementById('username-list');
+        const totalGenerated = document.getElementById('total-generated');
+        const avgLength = document.getElementById('avg-length');
+        const withNumbers = document.getElementById('with-numbers');
+        const withSymbols = document.getElementById('with-symbols');
+
+        let generatedUsernames = [];
+
+        // Update length display
+        usernameLength.addEventListener('input', function() {
+            lengthValue.textContent = this.value;
+        });
+
+        function generateUsernames() {
+            const length = parseInt(usernameLength.value);
+            const style = document.querySelector('input[name="style"]:checked').value;
+            const includeNumbers = document.getElementById('include-numbers').checked;
+            const includeSymbols = document.getElementById('include-symbols').checked;
+            const capitalize = document.getElementById('capitalize').checked;
+            const avoidSimilar = document.getElementById('avoid-similar').checked;
+            const prefixText = prefix.value.trim();
+            const suffixText = suffix.value.trim();
+
+            generatedUsernames = [];
+
+            for (let i = 0; i < 10; i++) {
+                let username = generateUsername(length, style, includeNumbers, includeSymbols, capitalize, avoidSimilar);
+                
+                // Add prefix and suffix
+                if (prefixText) username = prefixText + username;
+                if (suffixText) username = username + suffixText;
+                
+                generatedUsernames.push(username);
+            }
+
+            displayUsernames();
+            updateStatistics();
+            Utils.showNotification('Usernames generated successfully', 'success');
+        }
+
+        function generateUsername(length, style, includeNumbers, includeSymbols, capitalize, avoidSimilar) {
+            let charset = 'abcdefghijklmnopqrstuvwxyz';
+            
+            if (style === 'leet') {
+                charset = '4bcd3f6h1jk1mn0pqr57uvwxy2';
+            } else if (style === 'word') {
+                const words = ['shadow', 'ninja', 'warrior', 'phoenix', 'dragon', 'tiger', 'eagle', 'wolf', 'storm', 'blade', 'crystal', 'quantum', 'cyber', 'nova', 'stellar', 'cosmic', 'atomic', 'neon', 'plasma', 'vortex', 'matrix'];
+                const word = words[Math.floor(Math.random() * words.length)];
+                const number = includeNumbers ? Math.floor(Math.random() * 9999) : '';
+                return word + number;
+            } else if (style === 'mixed') {
+                charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            }
+
+            if (includeNumbers) charset += '0123456789';
+            if (includeSymbols) charset += '_-';
+
+            if (avoidSimilar) {
+                charset = charset.replace(/[0O1l]/g, '');
+            }
+
+            let username = '';
+            for (let i = 0; i < length; i++) {
+                username += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+
+            if (capitalize && username.length > 0) {
+                username = username.charAt(0).toUpperCase() + username.slice(1);
+            }
+
+            return username;
+        }
+
+        function displayUsernames() {
+            if (generatedUsernames.length === 0) {
+                usernameList.innerHTML = '<p class="text-center text-muted">No usernames generated</p>';
+                return;
+            }
+
+            let html = '<div class="usernames-grid">';
+            generatedUsernames.forEach((username, index) => {
+                html += `
+                    <div class="username-item">
+                        <span class="username-text">${username}</span>
+                        <button class="copy-btn" onclick="copyUsername('${username}', ${index})">Copy</button>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            usernameList.innerHTML = html;
+        }
+
+        function updateStatistics() {
+            const total = generatedUsernames.length;
+            const avgLen = total > 0 ? Math.round(generatedUsernames.reduce((sum, u) => sum + u.length, 0) / total) : 0;
+            const withNumCount = generatedUsernames.filter(u => /\d/.test(u)).length;
+            const withSymCount = generatedUsernames.filter(u => /[_-]/.test(u)).length;
+
+            totalGenerated.textContent = total;
+            avgLength.textContent = avgLen;
+            withNumbers.textContent = withNumCount;
+            withSymbols.textContent = withSymCount;
+        }
+
+        function copyUsername(username, index) {
+            Utils.copyToClipboard(username).then(success => {
+                if (success) {
+                    Utils.showNotification(`Username "${username}" copied to clipboard`, 'success');
+                    // Highlight the copied item
+                    const items = document.querySelectorAll('.username-item');
+                    items[index].style.backgroundColor = '#d4edda';
+                    setTimeout(() => {
+                        items[index].style.backgroundColor = '';
+                    }, 1000);
+                } else {
+                    Utils.showNotification('Failed to copy username', 'error');
+                }
+            });
+        }
+
+        function copyAllUsernames() {
+            if (generatedUsernames.length === 0) {
+                Utils.showNotification('No usernames to copy', 'error');
+                return;
+            }
+
+            const allUsernames = generatedUsernames.join('\n');
+            Utils.copyToClipboard(allUsernames).then(success => {
+                if (success) {
+                    Utils.showNotification('All usernames copied to clipboard', 'success');
+                } else {
+                    Utils.showNotification('Failed to copy usernames', 'error');
+                }
+            });
+        }
+
+        function regenerateUsernames() {
+            if (generatedUsernames.length > 0) {
+                generateUsernames();
+            } else {
+                Utils.showNotification('Generate usernames first', 'error');
+            }
+        }
+
+        function clearAll() {
+            generatedUsernames = [];
+            usernameList.innerHTML = '<p class="text-center text-muted">Click "Generate Usernames" to create unique usernames</p>';
+            totalGenerated.textContent = '0';
+            avgLength.textContent = '0';
+            withNumbers.textContent = '0';
+            withSymbols.textContent = '0';
+            prefix.value = '';
+            suffix.value = '';
+            usernameLength.value = 8;
+            lengthValue.textContent = '8';
+            Utils.showNotification('All fields cleared', 'success');
+        }
+
+        // Generate usernames on page load
+        window.addEventListener('load', function() {
+            generateUsernames();
+        });
+    </script>
+
+    <style>
+        .range-value {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .style-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .radio-label:hover {
+            border-color: #667eea;
+            background-color: #f8f9fa;
+        }
+
+        .radio-label input[type="radio"] {
+            margin: 0;
+        }
+
+        .radio-label input[type="radio"]:checked + span {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .radio-label:has(input[type="radio"]:checked) {
+            border-color: #667eea;
+            background-color: #f0f4ff;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .username-list {
+            margin-top: 1rem;
+        }
+
+        .usernames-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .username-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+            transition: background-color 0.3s ease;
+        }
+
+        .username-item:hover {
+            background-color: #e8f0ff;
+        }
+
+        .username-text {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+            margin-right: 1rem;
+        }
+
+        .copy-btn {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: #5a6fd8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .stat-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .style-options {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .usernames-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

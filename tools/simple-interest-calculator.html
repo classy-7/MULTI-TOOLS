@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Interest Calculator - Free Online Interest Calculator</title>
+    <meta name="description" content="Free online simple interest calculator. Calculate interest based on principal, rate, and time. Perfect for financial planning.">
+    <meta name="keywords" content="simple interest calculator, interest calculator, financial calculator, loan calculator, investment calculator, online interest tool">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/simple-interest-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Simple Interest Calculator</h1>
+            <p>Calculates interest based on principal, rate, and time</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="principal">Principal Amount ($):</label>
+                <input 
+                    type="number" 
+                    id="principal" 
+                    class="form-control" 
+                    placeholder="Enter principal amount"
+                    step="0.01"
+                    min="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="rate">Annual Interest Rate (%):</label>
+                <input 
+                    type="number" 
+                    id="rate" 
+                    class="form-control" 
+                    placeholder="Enter annual interest rate"
+                    step="0.01"
+                    min="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="time">Time Period:</label>
+                <div class="time-inputs">
+                    <input 
+                        type="number" 
+                        id="time-value" 
+                        class="form-control" 
+                        placeholder="Enter time value"
+                        step="0.01"
+                        min="0"
+                    >
+                    <select id="time-unit" class="form-control">
+                        <option value="years">Years</option>
+                        <option value="months">Months</option>
+                        <option value="days">Days</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="calculateInterest()">Calculate Interest</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+                <button class="btn btn-secondary" onclick="loadExample()">Load Example</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Interest Calculation Results</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-label">Principal Amount:</span>
+                        <span class="result-value" id="result-principal">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Earned:</span>
+                        <span class="result-value" id="result-interest">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Amount:</span>
+                        <span class="result-value" id="result-total">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Effective Rate:</span>
+                        <span class="result-value" id="result-effective-rate">0.00%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Yearly Breakdown</h3>
+                <div id="yearly-breakdown" class="breakdown-display">
+                    <p class="text-center text-muted">Yearly breakdown will appear here</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Formula Explanation</h3>
+                <div class="formula-display">
+                    <div class="formula-item">
+                        <span class="formula-title">Simple Interest Formula:</span>
+                        <span class="formula-text">SI = P × R × T</span>
+                    </div>
+                    <div class="formula-item">
+                        <span class="formula-title">Where:</span>
+                        <div class="formula-variables">
+                            <div class="variable">P = Principal Amount</div>
+                            <div class="variable">R = Annual Interest Rate (as decimal)</div>
+                            <div class="variable">T = Time Period (in years)</div>
+                        </div>
+                    </div>
+                    <div class="formula-item">
+                        <span class="formula-title">Total Amount:</span>
+                        <span class="formula-text">A = P + (P × R × T)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Interest Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">💰 Simple vs Compound:</span>
+                        <span class="tip-text">Simple interest doesn't compound, making it ideal for short-term loans</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">💰 Rate Conversion:</span>
+                        <span class="tip-text">Always convert annual rates to the correct time period</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">💰 Time Matters:</span>
+                        <span class="tip-text">Longer time periods generate more interest</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">💰 Principal Impact:</span>
+                        <span class="tip-text">Higher principal amounts generate proportionally more interest</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateInterest() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const rate = parseFloat(document.getElementById('rate').value);
+            const timeValue = parseFloat(document.getElementById('time-value').value);
+            const timeUnit = document.getElementById('time-unit').value;
+            
+            if (isNaN(principal) || isNaN(rate) || isNaN(timeValue)) {
+                Utils.showNotification('Please enter valid numbers for all fields', 'error');
+                return;
+            }
+            
+            if (principal < 0 || rate < 0 || timeValue < 0) {
+                Utils.showNotification('Values cannot be negative', 'error');
+                return;
+            }
+            
+            // Convert time to years
+            let timeInYears;
+            switch (timeUnit) {
+                case 'years':
+                    timeInYears = timeValue;
+                    break;
+                case 'months':
+                    timeInYears = timeValue / 12;
+                    break;
+                case 'days':
+                    timeInYears = timeValue / 365;
+                    break;
+            }
+            
+            // Calculate simple interest
+            const rateDecimal = rate / 100;
+            const interest = principal * rateDecimal * timeInYears;
+            const totalAmount = principal + interest;
+            
+            // Calculate effective annual rate for the given period
+            const effectiveRate = timeInYears > 0 ? (interest / principal / timeInYears) * 100 : 0;
+            
+            // Update results
+            document.getElementById('result-principal').textContent = formatCurrency(principal);
+            document.getElementById('result-interest').textContent = formatCurrency(interest);
+            document.getElementById('result-total').textContent = formatCurrency(totalAmount);
+            document.getElementById('result-effective-rate').textContent = effectiveRate.toFixed(2) + '%';
+            
+            // Generate yearly breakdown
+            generateYearlyBreakdown(principal, rate, timeInYears);
+            
+            Utils.showNotification('Interest calculated successfully', 'success');
+        }
+
+        function generateYearlyBreakdown(principal, rate, totalYears) {
+            const breakdownContainer = document.getElementById('yearly-breakdown');
+            
+            if (totalYears <= 0) {
+                breakdownContainer.innerHTML = '<p class="text-center text-muted">No yearly breakdown available</p>';
+                return;
+            }
+            
+            const rateDecimal = rate / 100;
+            const yearlyInterest = principal * rateDecimal;
+            
+            let html = '<div class="breakdown-table"><table class="table"><thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody>';
+            
+            const years = Math.ceil(totalYears);
+            for (let year = 1; year <= years; year++) {
+                const interestForYear = year <= totalYears ? yearlyInterest : 0;
+                const balance = principal + (yearlyInterest * Math.min(year, totalYears));
+                
+                html += `
+                    <tr>
+                        <td>Year ${year}</td>
+                        <td>${formatCurrency(principal)}</td>
+                        <td>${formatCurrency(interestForYear)}</td>
+                        <td>${formatCurrency(balance)}</td>
+                    </tr>
+                `;
+            }
+            
+            html += '</tbody></table></div>';
+            breakdownContainer.innerHTML = html;
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function clearAll() {
+            document.getElementById('principal').value = '';
+            document.getElementById('rate').value = '';
+            document.getElementById('time-value').value = '';
+            document.getElementById('time-unit').value = 'years';
+            
+            document.getElementById('result-principal').textContent = '$0.00';
+            document.getElementById('result-interest').textContent = '$0.00';
+            document.getElementById('result-total').textContent = '$0.00';
+            document.getElementById('result-effective-rate').textContent = '0.00%';
+            document.getElementById('yearly-breakdown').innerHTML = '<p class="text-center text-muted">Yearly breakdown will appear here</p>';
+            
+            Utils.showNotification('All fields cleared', 'success');
+        }
+
+        function loadExample() {
+            document.getElementById('principal').value = '10000';
+            document.getElementById('rate').value = '5.5';
+            document.getElementById('time-value').value = '3';
+            document.getElementById('time-unit').value = 'years';
+            
+            calculateInterest();
+            Utils.showNotification('Example loaded with calculations', 'success');
+        }
+
+        // Real-time calculation
+        document.getElementById('principal').addEventListener('input', debounceCalculation);
+        document.getElementById('rate').addEventListener('input', debounceCalculation);
+        document.getElementById('time-value').addEventListener('input', debounceCalculation);
+        document.getElementById('time-unit').addEventListener('change', calculateInterest);
+
+        let debounceTimer;
+        function debounceCalculation() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                const principal = document.getElementById('principal').value;
+                const rate = document.getElementById('rate').value;
+                const timeValue = document.getElementById('time-value').value;
+                
+                if (principal && rate && timeValue) {
+                    calculateInterest();
+                }
+            }, 500);
+        }
+
+        // Load example on page load
+        window.addEventListener('load', function() {
+            loadExample();
+        });
+    </script>
+
+    <style>
+        .time-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .breakdown-display {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            background-color: white;
+        }
+
+        .breakdown-table {
+            width: 100%;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+        }
+
+        .table th {
+            background-color: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .table tr:hover {
+            background-color: #e8f0ff;
+        }
+
+        .formula-display {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .formula-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .formula-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .formula-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .formula-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            color: #333;
+            background-color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .formula-variables {
+            margin-top: 0.5rem;
+        }
+
+        .variable {
+            background-color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.25rem;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .time-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Density Checker - Free Online SEO Analysis Tool</title>
+    <meta name="description" content="Free online keyword density checker. Analyze keyword frequency and density for SEO optimization. Perfect for content creators and SEO professionals.">
+    <meta name="keywords" content="keyword density checker, keyword analysis, SEO tool, keyword frequency, text analysis, SEO optimization, keyword density calculator">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/keyword-density-checker.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Keyword Density Checker</h1>
+            <p>Analyze keyword frequency and density percentage for SEO optimization</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="text-input">Enter Your Text:</label>
+                <textarea 
+                    id="text-input" 
+                    class="form-control" 
+                    placeholder="Type or paste your text here to analyze keyword density..."
+                    rows="12"
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="keyword-input">Keywords to Analyze (comma-separated):</label>
+                <input 
+                    type="text" 
+                    id="keyword-input" 
+                    class="form-control" 
+                    placeholder="e.g., SEO, content, optimization, marketing"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Analysis Options:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="case-sensitive">
+                        <span>Case sensitive</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="whole-words" checked>
+                        <span>Whole words only</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="auto-keywords" checked>
+                        <span>Auto-detect common keywords</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="analyzeKeywords()">Analyze Keywords</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+                <button class="btn btn-secondary" onclick="loadSample()">Load Sample</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Text Statistics</h3>
+                <div class="result-details">
+                    <div class="result-item">
+                        <span class="result-label">Total Words:</span>
+                        <span class="result-value" id="total-words">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Characters:</span>
+                        <span class="result-value" id="total-characters">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Sentences:</span>
+                        <span class="result-value" id="total-sentences">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Reading Time:</span>
+                        <span class="result-value" id="reading-time">0 minutes</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Keyword Density Analysis</h3>
+                <div id="keyword-results" class="keyword-results">
+                    <p class="text-center text-muted">Keyword analysis will appear here</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Top Words (Auto-detected)</h3>
+                <div id="top-words" class="top-words">
+                    <p class="text-center text-muted">Top words will appear here</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>SEO Recommendations</h3>
+                <div id="seo-recommendations" class="seo-recommendations">
+                    <p class="text-center text-muted">SEO recommendations will appear here</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Keyword Density Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Ideal Density:</span>
+                        <span class="tip-text">Aim for 1-3% keyword density for optimal SEO</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Natural Language:</span>
+                        <span class="tip-text">Use keywords naturally without stuffing</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Long-tail Keywords:</span>
+                        <span class="tip-text">Include longer, more specific keyword phrases</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 LSI Keywords:</span>
+                        <span class="tip-text">Use related terms and synonyms naturally</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const textInput = document.getElementById('text-input');
+        const keywordInput = document.getElementById('keyword-input');
+        const caseSensitive = document.getElementById('case-sensitive');
+        const wholeWords = document.getElementById('whole-words');
+        const autoKeywords = document.getElementById('auto-keywords');
+        const totalWords = document.getElementById('total-words');
+        const totalCharacters = document.getElementById('total-characters');
+        const totalSentences = document.getElementById('total-sentences');
+        const readingTime = document.getElementById('reading-time');
+        const keywordResults = document.getElementById('keyword-results');
+        const topWords = document.getElementById('top-words');
+        const seoRecommendations = document.getElementById('seo-recommendations');
+
+        function analyzeKeywords() {
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                Utils.showNotification('Please enter some text to analyze', 'error');
+                return;
+            }
+
+            // Calculate text statistics
+            const words = text.match(/\b\w+\b/g) || [];
+            const wordCount = words.length;
+            const charCount = text.length;
+            const sentences = text.match(/[^.!?]+[.!?]+/g) || [];
+            const sentenceCount = sentences.length;
+            const readingTimeValue = Math.ceil(wordCount / 200); // Average reading speed
+
+            // Update text statistics
+            totalWords.textContent = wordCount;
+            totalCharacters.textContent = charCount;
+            totalSentences.textContent = sentenceCount;
+            readingTime.textContent = readingTimeValue + ' minutes';
+
+            // Get keywords
+            let keywords = [];
+            if (keywordInput.value.trim()) {
+                keywords = keywordInput.value.split(',').map(k => k.trim()).filter(k => k);
+            }
+
+            // Analyze keyword density
+            const keywordAnalysis = analyzeKeywordDensity(text, keywords);
+            displayKeywordResults(keywordAnalysis);
+
+            // Auto-detect top words if enabled
+            if (autoKeywords.checked) {
+                const topWordsList = getTopWords(text, 10);
+                displayTopWords(topWordsList);
+            }
+
+            // Generate SEO recommendations
+            generateSEORecommendations(keywordAnalysis, wordCount);
+
+            Utils.showNotification('Keyword analysis completed successfully', 'success');
+        }
+
+        function analyzeKeywordDensity(text, keywords) {
+            const words = text.match(/\b\w+\b/g) || [];
+            const totalWordCount = words.length;
+            const analysis = [];
+
+            keywords.forEach(keyword => {
+                let count = 0;
+                const searchText = caseSensitive.checked ? text : text.toLowerCase();
+                const searchKeyword = caseSensitive.checked ? keyword : keyword.toLowerCase();
+
+                if (wholeWords.checked) {
+                    // Count whole words only
+                    const regex = new RegExp(`\\b${escapeRegExp(searchKeyword)}\\b`, caseSensitive.checked ? 'g' : 'gi');
+                    count = (searchText.match(regex) || []).length;
+                } else {
+                    // Count all occurrences
+                    count = searchText.split(searchKeyword).length - 1;
+                }
+
+                const density = totalWordCount > 0 ? ((count / totalWordCount) * 100).toFixed(2) : 0;
+                
+                analysis.push({
+                    keyword: keyword,
+                    count: count,
+                    density: parseFloat(density)
+                });
+            });
+
+            return analysis.sort((a, b) => b.count - a.count);
+        }
+
+        function getTopWords(text, limit) {
+            const words = text.toLowerCase().match(/\b\w+\b/g) || [];
+            const wordFreq = {};
+            const stopWords = ['the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'is', 'are', 'was', 'were', 'be', 'been', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could', 'should', 'may', 'might', 'must', 'can', 'this', 'that', 'these', 'those', 'i', 'you', 'he', 'she', 'it', 'we', 'they', 'me', 'him', 'her', 'us', 'them'];
+
+            words.forEach(word => {
+                if (!stopWords.includes(word) && word.length > 2) {
+                    wordFreq[word] = (wordFreq[word] || 0) + 1;
+                }
+            });
+
+            return Object.entries(wordFreq)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, limit)
+                .map(([word, count]) => ({ word, count }));
+        }
+
+        function displayKeywordResults(analysis) {
+            if (analysis.length === 0) {
+                keywordResults.innerHTML = '<p class="text-center text-muted">No keywords to analyze</p>';
+                return;
+            }
+
+            let html = '<div class="keyword-table"><table class="table"><thead><tr><th>Keyword</th><th>Count</th><th>Density</th><th>Status</th></tr></thead><tbody>';
+            
+            analysis.forEach(item => {
+                let status = '';
+                let statusClass = '';
+                
+                if (item.density < 1) {
+                    status = 'Low';
+                    statusClass = 'status-low';
+                } else if (item.density <= 3) {
+                    status = 'Good';
+                    statusClass = 'status-good';
+                } else if (item.density <= 5) {
+                    status = 'High';
+                    statusClass = 'status-high';
+                } else {
+                    status = 'Too High';
+                    statusClass = 'status-danger';
+                }
+
+                html += `
+                    <tr>
+                        <td class="keyword">${item.keyword}</td>
+                        <td class="count">${item.count}</td>
+                        <td class="density">${item.density}%</td>
+                        <td class="status ${statusClass}">${status}</td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table></div>';
+            keywordResults.innerHTML = html;
+        }
+
+        function displayTopWords(topWordsList) {
+            if (topWordsList.length === 0) {
+                topWords.innerHTML = '<p class="text-center text-muted">No words found</p>';
+                return;
+            }
+
+            let html = '<div class="top-words-grid">';
+            topWordsList.forEach((item, index) => {
+                html += `
+                    <div class="top-word-item">
+                        <span class="word-rank">#${index + 1}</span>
+                        <span class="word-text">${item.word}</span>
+                        <span class="word-count">${item.count}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            topWords.innerHTML = html;
+        }
+
+        function generateSEORecommendations(analysis, totalWords) {
+            const recommendations = [];
+            
+            // Check keyword density
+            analysis.forEach(item => {
+                if (item.density < 1) {
+                    recommendations.push({
+                        type: 'warning',
+                        message: `Keyword "${item.keyword}" density is too low (${item.density}%). Consider using it more naturally.`
+                    });
+                } else if (item.density > 5) {
+                    recommendations.push({
+                        type: 'error',
+                        message: `Keyword "${item.keyword}" density is too high (${item.density}%). This may be seen as keyword stuffing.`
+                    });
+                } else if (item.density >= 1 && item.density <= 3) {
+                    recommendations.push({
+                        type: 'success',
+                        message: `Keyword "${item.keyword}" has good density (${item.density}%).`
+                    });
+                }
+            });
+
+            // General recommendations
+            if (totalWords < 300) {
+                recommendations.push({
+                    type: 'warning',
+                    message: 'Text is quite short. Consider adding more content for better SEO.'
+                });
+            } else if (totalWords > 2000) {
+                recommendations.push({
+                    type: 'info',
+                    message: 'Text is quite long. Consider breaking it into smaller sections.'
+                });
+            }
+
+            if (analysis.length === 0) {
+                recommendations.push({
+                    type: 'info',
+                    message: 'No specific keywords provided. Consider adding target keywords for better SEO.'
+                });
+            }
+
+            displayRecommendations(recommendations);
+        }
+
+        function displayRecommendations(recommendations) {
+            if (recommendations.length === 0) {
+                seoRecommendations.innerHTML = '<p class="text-center text-muted">No recommendations at this time</p>';
+                return;
+            }
+
+            let html = '<div class="recommendations-list">';
+            recommendations.forEach(rec => {
+                let icon = '';
+                let classType = '';
+                
+                switch(rec.type) {
+                    case 'success':
+                        icon = '✅';
+                        classType = 'recommendation-success';
+                        break;
+                    case 'warning':
+                        icon = '⚠️';
+                        classType = 'recommendation-warning';
+                        break;
+                    case 'error':
+                        icon = '❌';
+                        classType = 'recommendation-error';
+                        break;
+                    default:
+                        icon = 'ℹ️';
+                        classType = 'recommendation-info';
+                }
+
+                html += `
+                    <div class="recommendation-item ${classType}">
+                        <span class="recommendation-icon">${icon}</span>
+                        <span class="recommendation-text">${rec.message}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            seoRecommendations.innerHTML = html;
+        }
+
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function clearAll() {
+            textInput.value = '';
+            keywordInput.value = '';
+            totalWords.textContent = '0';
+            totalCharacters.textContent = '0';
+            totalSentences.textContent = '0';
+            readingTime.textContent = '0 minutes';
+            keywordResults.innerHTML = '<p class="text-center text-muted">Keyword analysis will appear here</p>';
+            topWords.innerHTML = '<p class="text-center text-muted">Top words will appear here</p>';
+            seoRecommendations.innerHTML = '<p class="text-center text-muted">SEO recommendations will appear here</p>';
+            Utils.showNotification('All fields cleared', 'success');
+        }
+
+        function loadSample() {
+            const sampleText = `SEO optimization is crucial for online success. When you optimize your content for search engines, you improve visibility and attract more organic traffic. Effective SEO involves keyword research, content optimization, and technical improvements. Keywords play a vital role in SEO strategy. However, keyword stuffing can harm your rankings. Focus on providing valuable content with natural keyword usage. SEO is an ongoing process that requires patience and consistency. Monitor your SEO performance regularly and adjust your strategy accordingly. Remember that good SEO takes time to show results. Quality content combined with proper SEO techniques will help you achieve better search engine rankings and user engagement.`;
+            
+            textInput.value = sampleText;
+            keywordInput.value = 'SEO, optimization, content, keywords, rankings';
+            analyzeKeywords();
+            Utils.showNotification('Sample text loaded', 'success');
+        }
+
+        // Real-time analysis (debounced)
+        let debounceTimer;
+        textInput.addEventListener('input', function() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                if (textInput.value.trim()) {
+                    analyzeKeywords();
+                }
+            }, 1000);
+        });
+
+        keywordInput.addEventListener('input', function() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                if (textInput.value.trim()) {
+                    analyzeKeywords();
+                }
+            }, 500);
+        });
+
+        // Load saved data from localStorage
+        window.addEventListener('load', function() {
+            const savedText = localStorage.getItem('keyword-density-text');
+            const savedKeywords = localStorage.getItem('keyword-density-keywords');
+            
+            if (savedText) textInput.value = savedText;
+            if (savedKeywords) keywordInput.value = savedKeywords;
+            
+            if (savedText) analyzeKeywords();
+        });
+
+        // Save data to localStorage
+        textInput.addEventListener('input', function() {
+            localStorage.setItem('keyword-density-text', textInput.value);
+        });
+
+        keywordInput.addEventListener('input', function() {
+            localStorage.setItem('keyword-density-keywords', keywordInput.value);
+        });
+    </script>
+
+    <style>
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .keyword-results {
+            overflow-x: auto;
+        }
+
+        .keyword-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .keyword-table th,
+        .keyword-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .keyword-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .keyword-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .keyword {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .count {
+            font-weight: 600;
+        }
+
+        .density {
+            font-weight: 600;
+        }
+
+        .status {
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+
+        .status-low {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-good {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-high {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            font-weight: 700;
+        }
+
+        .top-words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .top-word-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .word-rank {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .word-text {
+            flex: 1;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .word-count {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .recommendations-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .recommendation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid;
+        }
+
+        .recommendation-success {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .recommendation-warning {
+            background-color: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .recommendation-error {
+            background-color: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .recommendation-info {
+            background-color: #d1ecf1;
+            border-left-color: #17a2b8;
+        }
+
+        .recommendation-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .recommendation-text {
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .keyword-table {
+                font-size: 0.875rem;
+            }
+
+            .top-words-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Goal Calculator - Free Online Savings Planning Tool</title>
+    <meta name="description" content="Free online savings goal calculator. Estimates monthly savings required to reach a financial goal. Plan your savings effectively.">
+    <meta name="keywords" content="savings goal calculator, savings planner, financial goal calculator, savings calculator, investment planning, online savings tool">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/savings-goal-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Savings Goal Calculator</h1>
+            <p>Estimates monthly savings required to reach a financial goal</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="goal-amount">Savings Goal ($):</label>
+                <input 
+                    type="number" 
+                    id="goal-amount" 
+                    class="form-control" 
+                    placeholder="Enter your savings goal"
+                    step="0.01"
+                    min="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="current-savings">Current Savings ($):</label>
+                <input 
+                    type="number" 
+                    id="current-savings" 
+                    class="form-control" 
+                    placeholder="Enter current savings"
+                    step="0.01"
+                    min="0"
+                    value="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="time-period">Time Period:</label>
+                <div class="time-inputs">
+                    <input 
+                        type="number" 
+                        id="time-value" 
+                        class="form-control" 
+                        placeholder="Enter time value"
+                        step="0.01"
+                        min="0"
+                    >
+                    <select id="time-unit" class="form-control">
+                        <option value="years">Years</option>
+                        <option value="months">Months</option>
+                        <option value="weeks">Weeks</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="interest-rate">Annual Interest Rate (%):</label>
+                <input 
+                    type="number" 
+                    id="interest-rate" 
+                    class="form-control" 
+                    placeholder="Enter annual interest rate (optional)"
+                    step="0.01"
+                    min="0"
+                    value="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="compound-frequency">Compounding Frequency:</label>
+                <select id="compound-frequency" class="form-control">
+                    <option value="1">Annually (1x/year)</option>
+                    <option value="2">Semi-Annually (2x/year)</option>
+                    <option value="4">Quarterly (4x/year)</option>
+                    <option value="12" selected>Monthly (12x/year)</option>
+                    <option value="52">Weekly (52x/year)</option>
+                    <option value="365">Daily (365x/year)</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="calculateSavingsPlan()">Calculate Savings Plan</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+                <button class="btn btn-secondary" onclick="loadExample()">Load Example</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Savings Plan Results</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-label">Savings Goal:</span>
+                        <span class="result-value" id="result-goal">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Amount to Save:</span>
+                        <span class="result-value" id="result-amount">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Monthly Savings:</span>
+                        <span class="result-value" id="result-monthly">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Weekly Savings:</span>
+                        <span class="result-value" id="result-weekly">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Daily Savings:</span>
+                        <span class="result-value" id="result-daily">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Earned:</span>
+                        <span class="result-value" id="result-interest">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Savings Timeline</h3>
+                <div id="savings-timeline" class="timeline-display">
+                    <p class="text-center text-muted">Savings timeline will appear here</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Savings Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Set Realistic Goals:</span>
+                        <span class="tip-text">Choose achievable savings goals based on your income</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Automate Savings:</span>
+                        <span class="tip-text">Set up automatic transfers to savings accounts</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Track Progress:</span>
+                        <span class="tip-text">Monitor your savings regularly to stay motivated</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎯 Adjust as Needed:</span>
+                        <span class="tip-text">Review and adjust your savings plan periodically</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Quick Savings Calculators</h3>
+                <div class="quick-calcs">
+                    <div class="quick-calc-item">
+                        <label for="emergency-fund">Emergency Fund (6 months expenses):</label>
+                        <input 
+                            type="number" 
+                            id="emergency-fund" 
+                            class="form-control" 
+                            placeholder="Monthly expenses"
+                            step="0.01"
+                        >
+                        <button class="btn btn-small" onclick="calculateEmergencyFund()">Calculate</button>
+                        <div class="quick-result" id="emergency-result">0</div>
+                    </div>
+                    <div class="quick-calc-item">
+                        <label for="retirement-fund">Retirement Fund (20x annual expenses):</label>
+                        <input 
+                            type="number" 
+                            id="retirement-fund" 
+                            class="form-control" 
+                            placeholder="Annual expenses"
+                            step="0.01"
+                        >
+                        <button class="btn btn-small" onclick="calculateRetirementFund()">Calculate</button>
+                        <div class="quick-result" id="retirement-result">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateSavingsPlan() {
+            const goalAmount = parseFloat(document.getElementById('goal-amount').value);
+            const currentSavings = parseFloat(document.getElementById('current-savings').value) || 0;
+            const timeValue = parseFloat(document.getElementById('time-value').value);
+            const timeUnit = document.getElementById('time-unit').value;
+            const interestRate = parseFloat(document.getElementById('interest-rate').value) || 0;
+            const compoundFrequency = parseInt(document.getElementById('compound-frequency').value);
+            
+            if (isNaN(goalAmount) || isNaN(timeValue)) {
+                Utils.showNotification('Please enter valid numbers for goal amount and time period', 'error');
+                return;
+            }
+            
+            if (goalAmount <= 0 || timeValue <= 0) {
+                Utils.showNotification('Goal amount and time period must be greater than 0', 'error');
+                return;
+            }
+            
+            // Convert time to years
+            let timeInYears;
+            switch (timeUnit) {
+                case 'years':
+                    timeInYears = timeValue;
+                    break;
+                case 'months':
+                    timeInYears = timeValue / 12;
+                    break;
+                case 'weeks':
+                    timeInYears = timeValue / 52;
+                    break;
+            }
+            
+            // Calculate required savings
+            const amountToSave = Math.max(0, goalAmount - currentSavings);
+            
+            // Calculate monthly savings needed (with interest)
+            let monthlySavings, totalInterestEarned;
+            
+            if (interestRate > 0) {
+                // Calculate with compound interest
+                const rateDecimal = interestRate / 100;
+                const monthlyRate = rateDecimal / 12;
+                const totalMonths = timeInYears * 12;
+                
+                // Using financial calculator formula for future value with regular payments
+                // FV = PV(1+r)^n + PMT × [((1+r)^n - 1)/r]
+                // We need to solve for PMT given FV, PV, r, n
+                
+                const futureValueGoal = goalAmount;
+                const presentValue = currentSavings;
+                
+                if (monthlyRate === 0) {
+                    monthlySavings = (futureValueGoal - presentValue) / totalMonths;
+                } else {
+                    monthlySavings = (futureValueGoal - presentValue * Math.pow(1 + monthlyRate, totalMonths)) * 
+                                   (monthlyRate / (Math.pow(1 + monthlyRate, totalMonths) - 1));
+                }
+                
+                // Calculate total interest earned
+                const totalContributions = monthlySavings * totalMonths;
+                const finalValue = currentSavings * Math.pow(1 + rateDecimal / compoundFrequency, compoundFrequency * timeInYears) + 
+                                 monthlySavings * ((Math.pow(1 + rateDecimal / compoundFrequency, compoundFrequency * timeInYears) - 1) / 
+                                 (rateDecimal / compoundFrequency));
+                totalInterestEarned = finalValue - currentSavings - totalContributions;
+            } else {
+                // Simple calculation without interest
+                const totalMonths = timeInYears * 12;
+                monthlySavings = amountToSave / totalMonths;
+                totalInterestEarned = 0;
+            }
+            
+            const weeklySavings = monthlySavings / 4.33; // Average weeks in month
+            const dailySavings = monthlySavings / 30.44; // Average days in month
+            
+            // Update results
+            document.getElementById('result-goal').textContent = formatCurrency(goalAmount);
+            document.getElementById('result-amount').textContent = formatCurrency(amountToSave);
+            document.getElementById('result-monthly').textContent = formatCurrency(monthlySavings);
+            document.getElementById('result-weekly').textContent = formatCurrency(weeklySavings);
+            document.getElementById('result-daily').textContent = formatCurrency(dailySavings);
+            document.getElementById('result-interest').textContent = formatCurrency(totalInterestEarned);
+            
+            // Generate savings timeline
+            generateSavingsTimeline(currentSavings, monthlySavings, interestRate, timeInYears, compoundFrequency);
+            
+            Utils.showNotification('Savings plan calculated successfully', 'success');
+        }
+
+        function generateSavingsTimeline(currentSavings, monthlySavings, interestRate, years, compoundFrequency) {
+            const timelineContainer = document.getElementById('savings-timeline');
+            
+            let html = '<div class="timeline-table"><table class="table"><thead><tr><th>Year</th><th>Starting Balance</th><th>Contributions</th><th>Interest</th><th>Ending Balance</th></tr></thead><tbody>';
+            
+            let balance = currentSavings;
+            const rateDecimal = interestRate / 100;
+            
+            for (let year = 1; year <= Math.ceil(years); year++) {
+                const startBalance = balance;
+                const contributions = monthlySavings * 12;
+                let interest = 0;
+                
+                if (interestRate > 0) {
+                    interest = balance * Math.pow(1 + rateDecimal / compoundFrequency, compoundFrequency) - balance;
+                }
+                
+                balance = startBalance + contributions + interest;
+                
+                html += `
+                    <tr>
+                        <td>Year ${year}</td>
+                        <td>${formatCurrency(startBalance)}</td>
+                        <td>${formatCurrency(contributions)}</td>
+                        <td>${formatCurrency(interest)}</td>
+                        <td>${formatCurrency(balance)}</td>
+                    </tr>
+                `;
+            }
+            
+            html += '</tbody></table></div>';
+            timelineContainer.innerHTML = html;
+        }
+
+        function calculateEmergencyFund() {
+            const monthlyExpenses = parseFloat(document.getElementById('emergency-fund').value);
+            
+            if (isNaN(monthlyExpenses) || monthlyExpenses <= 0) {
+                Utils.showNotification('Please enter valid monthly expenses', 'error');
+                return;
+            }
+            
+            const emergencyFund = monthlyExpenses * 6;
+            document.getElementById('emergency-result').textContent = formatCurrency(emergencyFund);
+            Utils.showNotification('Emergency fund calculated', 'success');
+        }
+
+        function calculateRetirementFund() {
+            const annualExpenses = parseFloat(document.getElementById('retirement-fund').value);
+            
+            if (isNaN(annualExpenses) || annualExpenses <= 0) {
+                Utils.showNotification('Please enter valid annual expenses', 'error');
+                return;
+            }
+            
+            const retirementFund = annualExpenses * 20;
+            document.getElementById('retirement-result').textContent = formatCurrency(retirementFund);
+            Utils.showNotification('Retirement fund calculated', 'success');
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function clearAll() {
+            document.getElementById('goal-amount').value = '';
+            document.getElementById('current-savings').value = '0';
+            document.getElementById('time-value').value = '';
+            document.getElementById('time-unit').value = 'years';
+            document.getElementById('interest-rate').value = '0';
+            document.getElementById('compound-frequency').value = '12';
+            
+            document.getElementById('result-goal').textContent = '$0.00';
+            document.getElementById('result-amount').textContent = '$0.00';
+            document.getElementById('result-monthly').textContent = '$0.00';
+            document.getElementById('result-weekly').textContent = '$0.00';
+            document.getElementById('result-daily').textContent = '$0.00';
+            document.getElementById('result-interest').textContent = '$0.00';
+            document.getElementById('savings-timeline').innerHTML = '<p class="text-center text-muted">Savings timeline will appear here</p>';
+            
+            document.getElementById('emergency-fund').value = '';
+            document.getElementById('retirement-fund').value = '';
+            document.getElementById('emergency-result').textContent = '0';
+            document.getElementById('retirement-result').textContent = '0';
+            
+            Utils.showNotification('All fields cleared', 'success');
+        }
+
+        function loadExample() {
+            document.getElementById('goal-amount').value = '50000';
+            document.getElementById('current-savings').value = '10000';
+            document.getElementById('time-value').value = '5';
+            document.getElementById('time-unit').value = 'years';
+            document.getElementById('interest-rate').value = '4.5';
+            document.getElementById('compound-frequency').value = '12';
+            
+            calculateSavingsPlan();
+            Utils.showNotification('Example loaded with calculations', 'success');
+        }
+
+        // Real-time calculation
+        document.getElementById('goal-amount').addEventListener('input', debounceCalculation);
+        document.getElementById('current-savings').addEventListener('input', debounceCalculation);
+        document.getElementById('time-value').addEventListener('input', debounceCalculation);
+        document.getElementById('time-unit').addEventListener('change', calculateSavingsPlan);
+        document.getElementById('interest-rate').addEventListener('input', debounceCalculation);
+        document.getElementById('compound-frequency').addEventListener('change', calculateSavingsPlan);
+
+        let debounceTimer;
+        function debounceCalculation() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                const goalAmount = document.getElementById('goal-amount').value;
+                const timeValue = document.getElementById('time-value').value;
+                
+                if (goalAmount && timeValue) {
+                    calculateSavingsPlan();
+                }
+            }, 500);
+        }
+
+        // Load example on page load
+        window.addEventListener('load', function() {
+            loadExample();
+        });
+    </script>
+
+    <style>
+        .time-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .timeline-display {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            background-color: white;
+        }
+
+        .timeline-table {
+            width: 100%;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+        }
+
+        .table th {
+            background-color: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .table tr:hover {
+            background-color: #e8f0ff;
+        }
+
+        .quick-calcs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .quick-calc-item {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 3px solid #667eea;
+        }
+
+        .quick-calc-item label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .quick-calc-item .button-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-result {
+            background-color: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .time-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-calcs {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

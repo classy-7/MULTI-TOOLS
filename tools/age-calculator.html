@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator - Free Online Age Calculator Tool</title>
+    <meta name="description" content="Free online age calculator. Calculate exact age from date of birth in years, months, days, hours, minutes, and seconds. Accurate and easy to use.">
+    <meta name="keywords" content="age calculator, calculate age, date of birth calculator, age in days, age calculator online, exact age">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/age-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Age Calculator</h1>
+            <p>Calculate exact age from date of birth (years, months, days)</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="dob">Date of Birth:</label>
+                <input 
+                    type="date" 
+                    id="dob" 
+                    class="form-control" 
+                    max=""
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="calculation-date">Calculate Age As Of:</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="calc-type" value="today" checked>
+                        <span>Today</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="calc-type" value="custom">
+                        <span>Custom Date</span>
+                    </label>
+                </div>
+                <input 
+                    type="date" 
+                    id="custom-date" 
+                    class="form-control" 
+                    style="display: none; margin-top: 0.5rem;"
+                    max=""
+                >
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="calculateAge()">Calculate Age</button>
+                <button class="btn btn-secondary" onclick="clearForm()">Clear</button>
+                <button class="btn btn-secondary" onclick="setToday()">Set Today</button>
+            </div>
+
+            <div id="age-result" class="result-box" style="display: none;">
+                <h3>Your Age</h3>
+                <div class="age-display">
+                    <div class="age-main" id="age-main">0 years, 0 months, 0 days</div>
+                    <div class="age-details" id="age-details">
+                        <div class="detail-item">
+                            <span class="detail-value" id="total-days">0</span>
+                            <span class="detail-label">Total Days</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-value" id="total-hours">0</span>
+                            <span class="detail-label">Total Hours</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-value" id="total-minutes">0</span>
+                            <span class="detail-label">Total Minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-value" id="total-seconds">0</span>
+                            <span class="detail-label">Total Seconds</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <div class="result-item">
+                        <span class="result-label">Date of Birth:</span>
+                        <span class="result-value" id="result-dob">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Calculation Date:</span>
+                        <span class="result-value" id="result-calc-date">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Years:</span>
+                        <span class="result-value" id="result-years">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Months:</span>
+                        <span class="result-value" id="result-months">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Days:</span>
+                        <span class="result-value" id="result-days">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Zodiac Sign:</span>
+                        <span class="result-value" id="zodiac-sign">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Chinese Zodiac:</span>
+                        <span class="result-value" id="chinese-zodiac">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Birth Day:</span>
+                        <span class="result-value" id="birth-day">-</span>
+                    </div>
+                </div>
+
+                <div class="milestones" id="milestones">
+                    <h4>Upcoming Milestones</h4>
+                    <div id="milestone-list"></div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Age Comparison</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <div class="comparison-title">Next Birthday</div>
+                        <div class="comparison-value" id="next-birthday">-</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-title">Days Until Next Birthday</div>
+                        <div class="comparison-value" id="days-until-birthday">-</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-title">Age in Months</div>
+                        <div class="comparison-value" id="age-months">0</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-title">Age in Weeks</div>
+                        <div class="comparison-value" id="age-weeks">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Age History</h3>
+                <div id="age-history">
+                    <p class="text-center text-muted">No age calculations yet</p>
+                </div>
+                <button class="btn btn-secondary" onclick="clearHistory()">Clear History</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Age Calculator functionality
+        const dobInput = document.getElementById('dob');
+        const customDateInput = document.getElementById('custom-date');
+        const ageResult = document.getElementById('age-result');
+        const ageMain = document.getElementById('age-main');
+        const totalDays = document.getElementById('total-days');
+        const totalHours = document.getElementById('total-hours');
+        const totalMinutes = document.getElementById('total-minutes');
+        const totalSeconds = document.getElementById('total-seconds');
+        const resultDob = document.getElementById('result-dob');
+        const resultCalcDate = document.getElementById('result-calc-date');
+        const resultYears = document.getElementById('result-years');
+        const resultMonths = document.getElementById('result-months');
+        const resultDays = document.getElementById('result-days');
+        const zodiacSign = document.getElementById('zodiac-sign');
+        const chineseZodiac = document.getElementById('chinese-zodiac');
+        const birthDay = document.getElementById('birth-day');
+        const nextBirthday = document.getElementById('next-birthday');
+        const daysUntilBirthday = document.getElementById('days-until-birthday');
+        const ageMonths = document.getElementById('age-months');
+        const ageWeeks = document.getElementById('age-weeks');
+        const milestoneList = document.getElementById('milestone-list');
+        const ageHistory = document.getElementById('age-history');
+
+        let ageHistoryArray = [];
+        let countdownInterval;
+
+        // Set max date to today
+        const today = new Date();
+        const todayString = today.toISOString().split('T')[0];
+        dobInput.max = todayString;
+        customDateInput.max = todayString;
+
+        // Handle calculation type change
+        document.querySelectorAll('input[name="calc-type"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'custom') {
+                    customDateInput.style.display = 'block';
+                    customDateInput.value = todayString;
+                } else {
+                    customDateInput.style.display = 'none';
+                }
+            });
+        });
+
+        function calculateAge() {
+            const dob = new Date(dobInput.value);
+            const calcType = document.querySelector('input[name="calc-type"]:checked').value;
+            const calcDate = calcType === 'today' ? today : new Date(customDateInput.value);
+            
+            if (!dobInput.value) {
+                Utils.showNotification('Please select date of birth', 'error');
+                return;
+            }
+            
+            if (dob > calcDate) {
+                Utils.showNotification('Date of birth cannot be in the future', 'error');
+                return;
+            }
+            
+            const age = calculateDetailedAge(dob, calcDate);
+            displayResults(age, dob, calcDate);
+            addToHistory(age, dob, calcDate);
+            startCountdown(dob, calcDate);
+        }
+
+        function calculateDetailedAge(dob, calcDate) {
+            let years = calcDate.getFullYear() - dob.getFullYear();
+            let months = calcDate.getMonth() - dob.getMonth();
+            let days = calcDate.getDate() - dob.getDate();
+            
+            if (days < 0) {
+                months--;
+                const lastMonth = new Date(calcDate.getFullYear(), calcDate.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            const totalDays = Math.floor((calcDate - dob) / (1000 * 60 * 60 * 24));
+            const totalHours = totalDays * 24;
+            const totalMinutes = totalHours * 60;
+            const totalSeconds = totalMinutes * 60;
+            const totalWeeks = Math.floor(totalDays / 7);
+            const totalMonths = years * 12 + months;
+            
+            return {
+                years,
+                months,
+                days,
+                totalDays,
+                totalHours,
+                totalMinutes,
+                totalSeconds,
+                totalWeeks,
+                totalMonths
+            };
+        }
+
+        function displayResults(age, dob, calcDate) {
+            // Update main age display
+            ageMain.textContent = `${age.years} years, ${age.months} months, ${age.days} days`;
+            
+            // Update detailed breakdown
+            totalDays.textContent = Utils.formatNumber(age.totalDays);
+            totalHours.textContent = Utils.formatNumber(age.totalHours);
+            totalMinutes.textContent = Utils.formatNumber(age.totalMinutes);
+            totalSeconds.textContent = Utils.formatNumber(age.totalSeconds);
+            
+            // Update result details
+            resultDob.textContent = formatDate(dob);
+            resultCalcDate.textContent = formatDate(calcDate);
+            resultYears.textContent = age.years;
+            resultMonths.textContent = age.months;
+            resultDays.textContent = age.days;
+            
+            // Update zodiac signs
+            zodiacSign.textContent = getWesternZodiac(dob);
+            chineseZodiac.textContent = getChineseZodiac(dob);
+            birthDay.textContent = getBirthDay(dob);
+            
+            // Update comparison
+            updateComparison(age, dob, calcDate);
+            
+            // Update milestones
+            updateMilestones(age.years, dob, calcDate);
+            
+            // Show results
+            ageResult.style.display = 'block';
+            
+            Utils.showNotification('Age calculated successfully', 'success');
+        }
+
+        function updateComparison(age, dob, calcDate) {
+            // Calculate next birthday
+            const nextBday = new Date(calcDate.getFullYear(), dob.getMonth(), dob.getDate());
+            if (nextBday < calcDate) {
+                nextBday.setFullYear(calcDate.getFullYear() + 1);
+            }
+            
+            const daysUntil = Math.ceil((nextBday - calcDate) / (1000 * 60 * 60 * 24));
+            
+            nextBirthday.textContent = formatDate(nextBday);
+            daysUntilBirthday.textContent = daysUntil === 0 ? 'Today! 🎂' : `${daysUntil} days`;
+            ageMonths.textContent = age.totalMonths;
+            ageWeeks.textContent = age.totalWeeks;
+        }
+
+        function updateMilestones(currentAge, dob, calcDate) {
+            const milestones = [
+                { age: 1, name: "1st Birthday" },
+                { age: 10, name: "Decade" },
+                { age: 13, name: "Teenager" },
+                { age: 16, name: "Sweet Sixteen" },
+                { age: 18, name: "Adult" },
+                { age: 21, name: "21st Birthday" },
+                { age: 25, name: "Quarter Century" },
+                { age: 30, name: "Thirties" },
+                { age: 40, name: "Forties" },
+                { age: 50, name: "Half Century" },
+                { age: 60, name: "Senior" },
+                { age: 65, name: "Retirement Age" },
+                { age: 70, name: "Seventies" },
+                { age: 80, name: "Eighties" },
+                { age: 90, name: "Nineties" },
+                { age: 100, name: "Century" }
+            ];
+            
+            const upcomingMilestones = milestones.filter(m => m.age > currentAge).slice(0, 3);
+            
+            if (upcomingMilestones.length === 0) {
+                milestoneList.innerHTML = '<p>You\'ve passed all major milestones! 🎉</p>';
+                return;
+            }
+            
+            let html = '<div class="milestone-list">';
+            upcomingMilestones.forEach(milestone => {
+                const milestoneDate = new Date(dob.getFullYear() + milestone.age, dob.getMonth(), dob.getDate());
+                const daysUntil = Math.ceil((milestoneDate - calcDate) / (1000 * 60 * 60 * 24));
+                const yearsUntil = milestone.age - currentAge;
+                
+                html += `
+                    <div class="milestone-item">
+                        <div class="milestone-name">${milestone.name}</div>
+                        <div class="milestone-details">
+                            Age ${milestone.age} - ${yearsUntil} year${yearsUntil !== 1 ? 's' : ''} away
+                        </div>
+                        <div class="milestone-date">${formatDate(milestoneDate)}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            milestoneList.innerHTML = html;
+        }
+
+        function startCountdown(dob, calcDate) {
+            // Clear existing interval
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            // Update every second for live countdown
+            countdownInterval = setInterval(() => {
+                const age = calculateDetailedAge(dob, new Date());
+                totalSeconds.textContent = Utils.formatNumber(age.totalSeconds);
+            }, 1000);
+        }
+
+        function getWesternZodiac(date) {
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            
+            if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "Aries";
+            if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "Taurus";
+            if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "Gemini";
+            if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return "Cancer";
+            if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "Leo";
+            if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "Virgo";
+            if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return "Libra";
+            if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return "Scorpio";
+            if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return "Sagittarius";
+            if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return "Capricorn";
+            if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "Aquarius";
+            return "Pisces";
+        }
+
+        function getChineseZodiac(date) {
+            const year = date.getFullYear();
+            const zodiacs = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
+            return zodiacs[(year - 4) % 12];
+        }
+
+        function getBirthDay(date) {
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            return days[date.getDay()];
+        }
+
+        function formatDate(date) {
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function addToHistory(age, dob, calcDate) {
+            const timestamp = new Date().toLocaleString();
+            
+            ageHistoryArray.unshift({
+                age: `${age.years}y ${age.months}m ${age.days}d`,
+                dob: formatDate(dob),
+                calcDate: formatDate(calcDate),
+                timestamp: timestamp
+            });
+            
+            // Keep only last 10 entries
+            if (ageHistoryArray.length > 10) {
+                ageHistoryArray = ageHistoryArray.slice(0, 10);
+            }
+            
+            updateHistoryDisplay();
+            saveHistory();
+        }
+
+        function updateHistoryDisplay() {
+            if (ageHistoryArray.length === 0) {
+                ageHistory.innerHTML = '<p class="text-center text-muted">No age calculations yet</p>';
+                return;
+            }
+            
+            let html = '<div class="history-list">';
+            ageHistoryArray.forEach((entry, index) => {
+                html += `
+                    <div class="history-item">
+                        <div class="history-age">${entry.age}</div>
+                        <div class="history-details">Born: ${entry.dob}</div>
+                        <div class="history-time">${entry.timestamp}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            ageHistory.innerHTML = html;
+        }
+
+        function clearForm() {
+            dobInput.value = '';
+            customDateInput.value = '';
+            document.querySelector('input[name="calc-type"][value="today"]').checked = true;
+            customDateInput.style.display = 'none';
+            ageResult.style.display = 'none';
+            
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            Utils.showNotification('Form cleared', 'success');
+        }
+
+        function setToday() {
+            dobInput.value = todayString;
+            Utils.showNotification('Date set to today', 'success');
+        }
+
+        function clearHistory() {
+            ageHistoryArray = [];
+            updateHistoryDisplay();
+            localStorage.removeItem('age-calculator-history');
+            Utils.showNotification('Age history cleared', 'success');
+        }
+
+        function saveHistory() {
+            localStorage.setItem('age-calculator-history', JSON.stringify(ageHistoryArray));
+        }
+
+        // Load history from localStorage
+        window.addEventListener('load', function() {
+            const savedHistory = localStorage.getItem('age-calculator-history');
+            if (savedHistory) {
+                ageHistoryArray = JSON.parse(savedHistory);
+                updateHistoryDisplay();
+            }
+        });
+
+        // Auto-save history
+        setInterval(saveHistory, 5000);
+    </script>
+
+    <style>
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .radio-label:hover {
+            background-color: #f8f9fa;
+        }
+
+        .radio-label input[type="radio"] {
+            width: auto;
+        }
+
+        .age-display {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .age-main {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .age-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .detail-item {
+            text-align: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .detail-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .comparison-item {
+            text-align: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .comparison-title {
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .milestones {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .milestones h4 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .milestone-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .milestone-item {
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .milestone-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .milestone-details {
+            color: #666;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .milestone-date {
+            color: #667eea;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-age {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #667eea;
+        }
+
+        .history-details {
+            color: #666;
+        }
+
+        .history-time {
+            font-size: 0.875rem;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .text-muted {
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .age-main {
+                font-size: 1.5rem;
+            }
+            
+            .age-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .history-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</body>
+</html>

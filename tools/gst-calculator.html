@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Calculator (India) - Free Online GST Calculation Tool</title>
+    <meta name="description" content="Free online GST calculator for India. Calculates GST inclusive and exclusive prices following Indian tax rules. Perfect for businesses and consumers.">
+    <meta name="keywords" content="GST calculator India, Goods and Services Tax, Indian GST calculator, CGST SGST IGST calculator, tax calculator India, online GST tool">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/gst-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>GST Calculator (India) 🇮🇳</h1>
+            <p>Calculates GST inclusive and exclusive prices following Indian tax rules</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="amount">Amount ($):</label>
+                <input 
+                    type="number" 
+                    id="amount" 
+                    class="form-control" 
+                    placeholder="Enter amount"
+                    step="0.01"
+                    min="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="gst-rate">GST Rate (%):</label>
+                <select id="gst-rate" class="form-control">
+                    <option value="0">0% (Exempted)</option>
+                    <option value="0.25">0.25%</option>
+                    <option value="1.5">1.5%</option>
+                    <option value="3">3%</option>
+                    <option value="5">5%</option>
+                    <option value="6">6%</option>
+                    <option value="7.5">7.5%</option>
+                    <option value="12" selected>12%</option>
+                    <option value="18">18%</option>
+                    <option value="28">28%</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Calculation Type:</label>
+                <div class="calculation-type">
+                    <label class="radio-label">
+                        <input type="radio" name="calc-type" value="exclusive" checked>
+                        <span>Exclusive of GST</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="calc-type" value="inclusive">
+                        <span>Inclusive of GST</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="state-type">State Type:</label>
+                <select id="state-type" class="form-control">
+                    <option value="intra">Intra-state (Same State)</option>
+                    <option value="inter">Inter-state (Different State)</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="calculateGST()">Calculate GST</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+                <button class="btn btn-secondary" onclick="loadExample()">Load Example</button>
+            </div>
+
+            <div class="result-box">
+                <h3>GST Calculation Results</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-label">Original Amount:</span>
+                        <span class="result-value" id="result-original">₹0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">GST Amount:</span>
+                        <span class="result-value" id="result-gst">₹0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">CGST:</span>
+                        <span class="result-value" id="result-cgst">₹0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">SGST:</span>
+                        <span class="result-value" id="result-sgst">₹0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">IGST:</span>
+                        <span class="result-value" id="result-igst">₹0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Final Amount:</span>
+                        <span class="result-value" id="result-final">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>GST Breakdown</h3>
+                <div class="breakdown-grid">
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Base Amount:</span>
+                        <span class="breakdown-value" id="breakdown-base">₹0.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">GST Rate:</span>
+                        <span class="breakdown-value" id="breakdown-rate">0%</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Total GST:</span>
+                        <span class="breakdown-value" id="breakdown-total">₹0.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Effective Rate:</span>
+                        <span class="breakdown-value" id="breakdown-effective">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Quick GST Rates</h3>
+                <div class="quick-rates">
+                    <button class="btn btn-small" onclick="setGSTRate(0)">0%</button>
+                    <button class="btn btn-small" onclick="setGSTRate(5)">5%</button>
+                    <button class="btn btn-small" onclick="setGSTRate(12)">12%</button>
+                    <button class="btn btn-small" onclick="setGSTRate(18)">18%</button>
+                    <button class="btn btn-small" onclick="setGSTRate(28)">28%</button>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>GST Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-title">What is GST?</span>
+                        <span class="info-text">Goods and Services Tax is a comprehensive indirect tax on manufacture, sale, and consumption of goods and services</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-title">CGST/SGST:</span>
+                        <span class="info-text">Central GST and State GST are levied on intra-state supplies</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-title">IGST:</span>
+                        <span class="info-text">Integrated GST is levied on inter-state supplies</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-title">Tax Structure:</span>
+                        <span class="info-text">GST Rate = CGST + SGST (for intra-state) or IGST (for inter-state)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>GST Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">📋 Check HSN Code:</span>
+                        <span class="tip-text">Verify the correct HSN/SAC code for accurate GST rate</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📋 Invoice Details:</span>
+                        <span class="tip-text">Ensure GSTIN and other details are correct on invoices</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📋 Input Tax Credit:</span>
+                        <span class="tip-text">Claim input tax credit for GST paid on purchases</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📋 Filing Deadlines:</span>
+                        <span class="tip-text">File GST returns by the due dates to avoid penalties</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateGST() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const gstRate = parseFloat(document.getElementById('gst-rate').value);
+            const calcType = document.querySelector('input[name="calc-type"]:checked').value;
+            const stateType = document.getElementById('state-type').value;
+            
+            if (isNaN(amount) || isNaN(gstRate)) {
+                Utils.showNotification('Please enter valid amount and select GST rate', 'error');
+                return;
+            }
+            
+            if (amount < 0) {
+                Utils.showNotification('Amount cannot be negative', 'error');
+                return;
+            }
+            
+            let baseAmount, gstAmount, finalAmount;
+            
+            if (calcType === 'exclusive') {
+                // Amount is exclusive of GST
+                baseAmount = amount;
+                gstAmount = (baseAmount * gstRate) / 100;
+                finalAmount = baseAmount + gstAmount;
+            } else {
+                // Amount is inclusive of GST
+                finalAmount = amount;
+                baseAmount = finalAmount / (1 + (gstRate / 100));
+                gstAmount = finalAmount - baseAmount;
+            }
+            
+            // Calculate CGST, SGST, IGST
+            let cgst, sgst, igst;
+            
+            if (stateType === 'intra') {
+                // Intra-state: CGST + SGST
+                cgst = gstAmount / 2;
+                sgst = gstAmount / 2;
+                igst = 0;
+            } else {
+                // Inter-state: IGST only
+                cgst = 0;
+                sgst = 0;
+                igst = gstAmount;
+            }
+            
+            // Calculate effective rate
+            const effectiveRate = baseAmount > 0 ? (gstAmount / baseAmount) * 100 : 0;
+            
+            // Update results
+            document.getElementById('result-original').textContent = formatCurrency(amount);
+            document.getElementById('result-gst').textContent = formatCurrency(gstAmount);
+            document.getElementById('result-cgst').textContent = formatCurrency(cgst);
+            document.getElementById('result-sgst').textContent = formatCurrency(sgst);
+            document.getElementById('result-igst').textContent = formatCurrency(igst);
+            document.getElementById('result-final').textContent = formatCurrency(finalAmount);
+            
+            // Update breakdown
+            document.getElementById('breakdown-base').textContent = formatCurrency(baseAmount);
+            document.getElementById('breakdown-rate').textContent = gstRate + '%';
+            document.getElementById('breakdown-total').textContent = formatCurrency(gstAmount);
+            document.getElementById('breakdown-effective').textContent = effectiveRate.toFixed(2) + '%';
+            
+            Utils.showNotification('GST calculated successfully', 'success');
+        }
+
+        function setGSTRate(rate) {
+            document.getElementById('gst-rate').value = rate;
+            calculateGST();
+            Utils.showNotification(`GST rate set to ${rate}%`, 'success');
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function clearAll() {
+            document.getElementById('amount').value = '';
+            document.getElementById('gst-rate').value = '12';
+            document.querySelector('input[name="calc-type"][value="exclusive"]').checked = true;
+            document.getElementById('state-type').value = 'intra';
+            
+            document.getElementById('result-original').textContent = '₹0.00';
+            document.getElementById('result-gst').textContent = '₹0.00';
+            document.getElementById('result-cgst').textContent = '₹0.00';
+            document.getElementById('result-sgst').textContent = '₹0.00';
+            document.getElementById('result-igst').textContent = '₹0.00';
+            document.getElementById('result-final').textContent = '₹0.00';
+            
+            document.getElementById('breakdown-base').textContent = '₹0.00';
+            document.getElementById('breakdown-rate').textContent = '0%';
+            document.getElementById('breakdown-total').textContent = '₹0.00';
+            document.getElementById('breakdown-effective').textContent = '0%';
+            
+            Utils.showNotification('All fields cleared', 'success');
+        }
+
+        function loadExample() {
+            document.getElementById('amount').value = '10000';
+            document.getElementById('gst-rate').value = '18';
+            document.querySelector('input[name="calc-type"][value="exclusive"]').checked = true;
+            document.getElementById('state-type').value = 'intra';
+            
+            calculateGST();
+            Utils.showNotification('Example loaded with calculations', 'success');
+        }
+
+        // Real-time calculation
+        document.getElementById('amount').addEventListener('input', debounceCalculation);
+        document.getElementById('gst-rate').addEventListener('change', calculateGST);
+        document.getElementById('state-type').addEventListener('change', calculateGST);
+        document.querySelectorAll('input[name="calc-type"]').forEach(radio => {
+            radio.addEventListener('change', calculateGST);
+        });
+
+        let debounceTimer;
+        function debounceCalculation() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                const amount = document.getElementById('amount').value;
+                const gstRate = document.getElementById('gst-rate').value;
+                
+                if (amount && gstRate) {
+                    calculateGST();
+                }
+            }, 300);
+        }
+
+        // Load example on page load
+        window.addEventListener('load', function() {
+            loadExample();
+        });
+    </script>
+
+    <style>
+        .calculation-type {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .radio-label:hover {
+            border-color: #667eea;
+            background-color: #f8f9fa;
+        }
+
+        .radio-label input[type="radio"] {
+            margin: 0;
+        }
+
+        .radio-label input[type="radio"]:checked + span {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .radio-label:has(input[type="radio"]:checked) {
+            border-color: #667eea;
+            background-color: #f0f4ff;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .breakdown-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .breakdown-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .quick-rates {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .info-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-text {
+            color: #666;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .calculation-type {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .breakdown-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-rates {
+                justify-content: center;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA Calculator - Free Online GPA & CGPA Calculator</title>
+    <meta name="description" content="Free online CGPA and GPA calculator. Calculate academic grade points instantly. Perfect for students and educators.">
+    <meta name="keywords" content="CGPA calculator, GPA calculator, grade calculator, academic calculator, student tools, online CGPA calculator">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/cgpa-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>CGPA / GPA Calculator</h1>
+            <p>Calculate academic grade points with accurate formula handling</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <!-- CGPA Calculator -->
+            <div class="calculator-section">
+                <h3>CGPA Calculator</h3>
+                <div class="form-group">
+                    <label>Enter Your Grades and Credits:</label>
+                    <div id="courses-container" class="courses-container">
+                        <div class="course-row">
+                            <input type="text" class="form-control course-name" placeholder="Course Name">
+                            <select class="form-control course-grade">
+                                <option value="">Select Grade</option>
+                                <option value="10">A+ (10)</option>
+                                <option value="9">A (9)</option>
+                                <option value="8">B+ (8)</option>
+                                <option value="7">B (7)</option>
+                                <option value="6">C+ (6)</option>
+                                <option value="5">C (5)</option>
+                                <option value="4">D (4)</option>
+                                <option value="0">F (0)</option>
+                            </select>
+                            <input type="number" class="form-control course-credits" placeholder="Credits" min="0" step="0.5">
+                            <button class="btn btn-remove" onclick="removeCourse(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="addCourse()">Add Course</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="cgpa-scale">CGPA Scale:</label>
+                    <select id="cgpa-scale" class="form-control" onchange="updateGradeScale()">
+                        <option value="10">10 Point Scale</option>
+                        <option value="4">4 Point Scale</option>
+                        <option value="5">5 Point Scale</option>
+                        <option value="12">12 Point Scale</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="calculateCGPA()">Calculate CGPA</button>
+                    <button class="btn btn-secondary" onclick="clearCGPA()">Clear</button>
+                    <button class="btn btn-secondary" onclick="loadExample()">Load Example</button>
+                </div>
+
+                <div class="result-box">
+                    <h3>CGPA Results</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="result-label">Total Credits:</span>
+                            <span class="result-value" id="total-credits">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Grade Points:</span>
+                            <span class="result-value" id="total-points">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">CGPA:</span>
+                            <span class="result-value" id="cgpa-result">0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Percentage:</span>
+                            <span class="result-value" id="percentage-result">0%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Grade:</span>
+                            <span class="result-value" id="grade-result">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GPA Calculator -->
+            <div class="calculator-section">
+                <h3>GPA Calculator (Single Semester)</h3>
+                <div class="form-group">
+                    <label for="semester-gpa">Enter Semester GPA:</label>
+                    <input 
+                        type="number" 
+                        id="semester-gpa" 
+                        class="form-control" 
+                        placeholder="Enter your semester GPA"
+                        step="0.01"
+                        min="0"
+                        max="10"
+                    >
+                </div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="calculateGPA()">Calculate Grade</button>
+                    <button class="btn btn-secondary" onclick="clearGPA()">Clear</button>
+                </div>
+
+                <div class="result-box">
+                    <h3>GPA Results</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="result-label">GPA:</span>
+                            <span class="result-value" id="gpa-display">0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Percentage:</span>
+                            <span class="result-value" id="gpa-percentage">0%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Grade:</span>
+                            <span class="result-value" id="gpa-grade">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Percentage to GPA Converter -->
+            <div class="calculator-section">
+                <h3>Percentage to GPA Converter</h3>
+                <div class="form-group">
+                    <label for="percentage-input">Enter Percentage:</label>
+                    <input 
+                        type="number" 
+                        id="percentage-input" 
+                        class="form-control" 
+                        placeholder="Enter your percentage"
+                        step="0.01"
+                        min="0"
+                        max="100"
+                    >
+                </div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="convertPercentage()">Convert to GPA</button>
+                    <button class="btn btn-secondary" onclick="clearConverter()">Clear</button>
+                </div>
+
+                <div class="result-box">
+                    <h3>Conversion Results</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="result-label">Percentage:</span>
+                            <span class="result-value" id="conv-percentage">0%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">GPA (10-point):</span>
+                            <span class="result-value" id="conv-gpa-10">0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">GPA (4-point):</span>
+                            <span class="result-value" id="conv-gpa-4">0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Grade:</span>
+                            <span class="result-value" id="conv-grade">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade Reference -->
+            <div class="result-box">
+                <h3>Grade Reference Chart</h3>
+                <div class="grade-chart">
+                    <table class="grade-table">
+                        <thead>
+                            <tr>
+                                <th>Percentage Range</th>
+                                <th>Grade</th>
+                                <th>10-Point GPA</th>
+                                <th>4-Point GPA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>90-100%</td>
+                                <td>A+</td>
+                                <td>10.0</td>
+                                <td>4.0</td>
+                            </tr>
+                            <tr>
+                                <td>80-89%</td>
+                                <td>A</td>
+                                <td>9.0</td>
+                                <td>3.7</td>
+                            </tr>
+                            <tr>
+                                <td>70-79%</td>
+                                <td>B+</td>
+                                <td>8.0</td>
+                                <td>3.3</td>
+                            </tr>
+                            <tr>
+                                <td>60-69%</td>
+                                <td>B</td>
+                                <td>7.0</td>
+                                <td>3.0</td>
+                            </tr>
+                            <tr>
+                                <td>50-59%</td>
+                                <td>C+</td>
+                                <td>6.0</td>
+                                <td>2.3</td>
+                            </tr>
+                            <tr>
+                                <td>40-49%</td>
+                                <td>C</td>
+                                <td>5.0</td>
+                                <td>2.0</td>
+                            </tr>
+                            <tr>
+                                <td>30-39%</td>
+                                <td>D</td>
+                                <td>4.0</td>
+                                <td>1.0</td>
+                            </tr>
+                            <tr>
+                                <td>Below 30%</td>
+                                <td>F</td>
+                                <td>0.0</td>
+                                <td>0.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="result-box">
+                <h3>Academic Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">📚 Consistency:</span>
+                        <span class="tip-text">Maintain consistent performance across all semesters</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📚 Credit Hours:</span>
+                        <span class="tip-text">Focus more on courses with higher credit hours</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📚 Early Start:</span>
+                        <span class="tip-text">Start studying early to avoid last-minute stress</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📚 Track Progress:</span>
+                        <span class="tip-text">Regularly calculate CGPA to monitor academic progress</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function addCourse() {
+            const container = document.getElementById('courses-container');
+            const courseRow = document.createElement('div');
+            courseRow.className = 'course-row';
+            
+            const scale = document.getElementById('cgpa-scale').value;
+            const gradeOptions = getGradeOptions(scale);
+            
+            courseRow.innerHTML = `
+                <input type="text" class="form-control course-name" placeholder="Course Name">
+                <select class="form-control course-grade">
+                    <option value="">Select Grade</option>
+                    ${gradeOptions}
+                </select>
+                <input type="number" class="form-control course-credits" placeholder="Credits" min="0" step="0.5">
+                <button class="btn btn-remove" onclick="removeCourse(this)">Remove</button>
+            `;
+            
+            container.appendChild(courseRow);
+        }
+
+        function removeCourse(button) {
+            button.parentElement.remove();
+        }
+
+        function getGradeOptions(scale) {
+            const options = {
+                '10': `
+                    <option value="10">A+ (10)</option>
+                    <option value="9">A (9)</option>
+                    <option value="8">B+ (8)</option>
+                    <option value="7">B (7)</option>
+                    <option value="6">C+ (6)</option>
+                    <option value="5">C (5)</option>
+                    <option value="4">D (4)</option>
+                    <option value="0">F (0)</option>
+                `,
+                '4': `
+                    <option value="4">A (4.0)</option>
+                    <option value="3.7">A- (3.7)</option>
+                    <option value="3.3">B+ (3.3)</option>
+                    <option value="3">B (3.0)</option>
+                    <option value="2.7">B- (2.7)</option>
+                    <option value="2.3">C+ (2.3)</option>
+                    <option value="2">C (2.0)</option>
+                    <option value="1.7">C- (1.7)</option>
+                    <option value="1">D (1.0)</option>
+                    <option value="0">F (0.0)</option>
+                `,
+                '5': `
+                    <option value="5">A (5.0)</option>
+                    <option value="4">B (4.0)</option>
+                    <option value="3">C (3.0)</option>
+                    <option value="2">D (2.0)</option>
+                    <option value="1">E (1.0)</option>
+                    <option value="0">F (0.0)</option>
+                `,
+                '12': `
+                    <option value="12">A+ (12)</option>
+                    <option value="11">A (11)</option>
+                    <option value="10">A- (10)</option>
+                    <option value="9">B+ (9)</option>
+                    <option value="8">B (8)</option>
+                    <option value="7">B- (7)</option>
+                    <option value="6">C+ (6)</option>
+                    <option value="5">C (5)</option>
+                    <option value="4">C- (4)</option>
+                    <option value="3">D+ (3)</option>
+                    <option value="2">D (2)</option>
+                    <option value="1">D- (1)</option>
+                    <option value="0">F (0)</option>
+                `
+            };
+            return options[scale] || options['10'];
+        }
+
+        function updateGradeScale() {
+            const scale = document.getElementById('cgpa-scale').value;
+            const gradeSelects = document.querySelectorAll('.course-grade');
+            
+            gradeSelects.forEach(select => {
+                const currentValue = select.value;
+                select.innerHTML = '<option value="">Select Grade</option>' + getGradeOptions(scale);
+                select.value = currentValue;
+            });
+        }
+
+        function calculateCGPA() {
+            const courseRows = document.querySelectorAll('.course-row');
+            let totalCredits = 0;
+            let totalPoints = 0;
+            
+            courseRows.forEach(row => {
+                const grade = parseFloat(row.querySelector('.course-grade').value);
+                const credits = parseFloat(row.querySelector('.course-credits').value);
+                
+                if (!isNaN(grade) && !isNaN(credits)) {
+                    totalCredits += credits;
+                    totalPoints += grade * credits;
+                }
+            });
+            
+            if (totalCredits === 0) {
+                Utils.showNotification('Please enter at least one course with valid grade and credits', 'error');
+                return;
+            }
+            
+            const cgpa = totalPoints / totalCredits;
+            const percentage = cgpaToPercentage(cgpa);
+            const grade = percentageToGrade(percentage);
+            
+            document.getElementById('total-credits').textContent = totalCredits.toFixed(1);
+            document.getElementById('total-points').textContent = totalPoints.toFixed(1);
+            document.getElementById('cgpa-result').textContent = cgpa.toFixed(2);
+            document.getElementById('percentage-result').textContent = percentage.toFixed(1) + '%';
+            document.getElementById('grade-result').textContent = grade;
+            
+            Utils.showNotification('CGPA calculated successfully', 'success');
+        }
+
+        function calculateGPA() {
+            const gpa = parseFloat(document.getElementById('semester-gpa').value);
+            
+            if (isNaN(gpa) || gpa < 0 || gpa > 10) {
+                Utils.showNotification('Please enter a valid GPA between 0 and 10', 'error');
+                return;
+            }
+            
+            const percentage = cgpaToPercentage(gpa);
+            const grade = percentageToGrade(percentage);
+            
+            document.getElementById('gpa-display').textContent = gpa.toFixed(2);
+            document.getElementById('gpa-percentage').textContent = percentage.toFixed(1) + '%';
+            document.getElementById('gpa-grade').textContent = grade;
+            
+            Utils.showNotification('GPA calculated successfully', 'success');
+        }
+
+        function convertPercentage() {
+            const percentage = parseFloat(document.getElementById('percentage-input').value);
+            
+            if (isNaN(percentage) || percentage < 0 || percentage > 100) {
+                Utils.showNotification('Please enter a valid percentage between 0 and 100', 'error');
+                return;
+            }
+            
+            const gpa10 = percentageToGPA(percentage, 10);
+            const gpa4 = percentageToGPA(percentage, 4);
+            const grade = percentageToGrade(percentage);
+            
+            document.getElementById('conv-percentage').textContent = percentage.toFixed(1) + '%';
+            document.getElementById('conv-gpa-10').textContent = gpa10.toFixed(2);
+            document.getElementById('conv-gpa-4').textContent = gpa4.toFixed(2);
+            document.getElementById('conv-grade').textContent = grade;
+            
+            Utils.showNotification('Percentage converted successfully', 'success');
+        }
+
+        function cgpaToPercentage(cgpa) {
+            // Convert CGPA to percentage (formula may vary by institution)
+            return (cgpa * 9.5); // Common formula for 10-point scale
+        }
+
+        function percentageToGPA(percentage, scale) {
+            if (scale === 10) {
+                return percentage / 9.5;
+            } else if (scale === 4) {
+                if (percentage >= 90) return 4.0;
+                if (percentage >= 80) return 3.7;
+                if (percentage >= 70) return 3.3;
+                if (percentage >= 60) return 3.0;
+                if (percentage >= 50) return 2.3;
+                if (percentage >= 40) return 2.0;
+                return 1.0;
+            }
+            return 0;
+        }
+
+        function percentageToGrade(percentage) {
+            if (percentage >= 90) return 'A+';
+            if (percentage >= 80) return 'A';
+            if (percentage >= 70) return 'B+';
+            if (percentage >= 60) return 'B';
+            if (percentage >= 50) return 'C+';
+            if (percentage >= 40) return 'C';
+            if (percentage >= 30) return 'D';
+            return 'F';
+        }
+
+        function clearCGPA() {
+            document.getElementById('courses-container').innerHTML = `
+                <div class="course-row">
+                    <input type="text" class="form-control course-name" placeholder="Course Name">
+                    <select class="form-control course-grade">
+                        <option value="">Select Grade</option>
+                        ${getGradeOptions(document.getElementById('cgpa-scale').value)}
+                    </select>
+                    <input type="number" class="form-control course-credits" placeholder="Credits" min="0" step="0.5">
+                    <button class="btn btn-remove" onclick="removeCourse(this)">Remove</button>
+                </div>
+            `;
+            
+            document.getElementById('total-credits').textContent = '0';
+            document.getElementById('total-points').textContent = '0';
+            document.getElementById('cgpa-result').textContent = '0.00';
+            document.getElementById('percentage-result').textContent = '0%';
+            document.getElementById('grade-result').textContent = '-';
+            
+            Utils.showNotification('CGPA calculator cleared', 'success');
+        }
+
+        function clearGPA() {
+            document.getElementById('semester-gpa').value = '';
+            document.getElementById('gpa-display').textContent = '0.00';
+            document.getElementById('gpa-percentage').textContent = '0%';
+            document.getElementById('gpa-grade').textContent = '-';
+            
+            Utils.showNotification('GPA calculator cleared', 'success');
+        }
+
+        function clearConverter() {
+            document.getElementById('percentage-input').value = '';
+            document.getElementById('conv-percentage').textContent = '0%';
+            document.getElementById('conv-gpa-10').textContent = '0.00';
+            document.getElementById('conv-gpa-4').textContent = '0.00';
+            document.getElementById('conv-grade').textContent = '-';
+            
+            Utils.showNotification('Converter cleared', 'success');
+        }
+
+        function loadExample() {
+            clearCGPA();
+            
+            // Add example courses
+            const exampleCourses = [
+                { name: 'Mathematics', grade: '9', credits: '4' },
+                { name: 'Physics', grade: '8', credits: '3' },
+                { name: 'Chemistry', grade: '7', credits: '3' },
+                { name: 'English', grade: '8', credits: '2' },
+                { name: 'Computer Science', grade: '10', credits: '4' }
+            ];
+            
+            const container = document.getElementById('courses-container');
+            container.innerHTML = '';
+            
+            exampleCourses.forEach(course => {
+                const courseRow = document.createElement('div');
+                courseRow.className = 'course-row';
+                courseRow.innerHTML = `
+                    <input type="text" class="form-control course-name" placeholder="Course Name" value="${course.name}">
+                    <select class="form-control course-grade">
+                        <option value="">Select Grade</option>
+                        ${getGradeOptions(document.getElementById('cgpa-scale').value)}
+                    </select>
+                    <input type="number" class="form-control course-credits" placeholder="Credits" min="0" step="0.5" value="${course.credits}">
+                    <button class="btn btn-remove" onclick="removeCourse(this)">Remove</button>
+                `;
+                courseRow.querySelector('.course-grade').value = course.grade;
+                container.appendChild(courseRow);
+            });
+            
+            calculateCGPA();
+            Utils.showNotification('Example loaded with calculations', 'success');
+        }
+
+        // Add initial course rows
+        window.addEventListener('load', function() {
+            // Add 3 initial course rows
+            for (let i = 0; i < 3; i++) {
+                addCourse();
+            }
+        });
+    </script>
+
+    <style>
+        .calculator-section {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .calculator-section h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .courses-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-remove {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-remove:hover {
+            background-color: #c82333;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .grade-chart {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        .grade-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .grade-table th,
+        .grade-table td {
+            padding: 0.75rem;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .grade-table th {
+            background-color: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .grade-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .grade-table tr:hover {
+            background-color: #e8f0ff;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .course-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

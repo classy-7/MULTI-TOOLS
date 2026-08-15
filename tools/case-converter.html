@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Converter - Free Online Text Case Converter Tool</title>
+    <meta name="description" content="Free online case converter tool. Convert text to uppercase, lowercase, sentence case, title case, and more. Perfect for formatting documents and content.">
+    <meta name="keywords" content="case converter, text case converter, uppercase converter, lowercase converter, title case, sentence case">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/case-converter.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Case Converter</h1>
+            <p>Convert text to uppercase, lowercase, sentence case, title case, and more</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="input-text">Enter or paste your text:</label>
+                <textarea 
+                    id="input-text" 
+                    class="form-control" 
+                    placeholder="Enter or paste your text here to convert case..."
+                    rows="8"
+                    autofocus
+                ></textarea>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="convertTo('uppercase')">UPPERCASE</button>
+                <button class="btn" onclick="convertTo('lowercase')">lowercase</button>
+                <button class="btn" onclick="convertTo('titlecase')">Title Case</button>
+                <button class="btn" onclick="convertTo('sentencecase')">Sentence Case</button>
+                <button class="btn" onclick="convertTo('camelcase')">camelCase</button>
+                <button class="btn" onclick="convertTo('snakecase')">snake_case</button>
+                <button class="btn" onclick="convertTo('kebabcase')">kebab-case</button>
+                <button class="btn" onclick="convertTo('alternating')">aLtErNaTiNg</button>
+                <button class="btn btn-secondary" onclick="reverseText()">Reverse Text</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Converted Text</h3>
+                <div class="form-group">
+                    <textarea 
+                        id="output-text" 
+                        class="form-control" 
+                        placeholder="Converted text will appear here..."
+                        rows="8"
+                        readonly
+                    ></textarea>
+                </div>
+                <div class="button-group">
+                    <button class="btn" onclick="copyConverted()">Copy Converted</button>
+                    <button class="btn" onclick="swapText()">Swap Text</button>
+                </div>
+            </div>
+
+            <div class="result-box mt-3">
+                <h3>Text Statistics</h3>
+                <div class="result-item">
+                    <span class="result-label">Original Characters:</span>
+                    <span class="result-value" id="original-chars">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Converted Characters:</span>
+                    <span class="result-value" id="converted-chars">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Words:</span>
+                    <span class="result-value" id="word-count">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Lines:</span>
+                    <span class="result-value" id="line-count">0</span>
+                </div>
+            </div>
+
+            <div class="result-box mt-3">
+                <h3>Quick Examples</h3>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="loadExample('sentence')">Load Sentence Example</button>
+                    <button class="btn btn-secondary" onclick="loadExample('paragraph')">Load Paragraph Example</button>
+                    <button class="btn btn-secondary" onclick="loadExample('code')">Load Code Example</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Case Converter functionality
+        const inputText = document.getElementById('input-text');
+        const outputText = document.getElementById('output-text');
+        const originalCharsEl = document.getElementById('original-chars');
+        const convertedCharsEl = document.getElementById('converted-chars');
+        const wordCountEl = document.getElementById('word-count');
+        const lineCountEl = document.getElementById('line-count');
+
+        // Update statistics
+        const updateStats = Utils.debounce(function() {
+            const originalText = inputText.value;
+            const convertedText = outputText.value;
+            
+            originalCharsEl.textContent = Utils.formatNumber(originalText.length);
+            convertedCharsEl.textContent = Utils.formatNumber(convertedText.length);
+            
+            const words = originalText.trim().split(/\s+/).filter(word => word.length > 0);
+            wordCountEl.textContent = Utils.formatNumber(words.length);
+            
+            const lines = originalText.split('\n').length;
+            lineCountEl.textContent = Utils.formatNumber(lines);
+        }, 300);
+
+        // Case conversion functions
+        function convertTo(caseType) {
+            const text = inputText.value;
+            if (!text.trim()) {
+                Utils.showNotification('Please enter some text to convert', 'error');
+                return;
+            }
+
+            let convertedText = '';
+            
+            switch(caseType) {
+                case 'uppercase':
+                    convertedText = text.toUpperCase();
+                    break;
+                case 'lowercase':
+                    convertedText = text.toLowerCase();
+                    break;
+                case 'titlecase':
+                    convertedText = toTitleCase(text);
+                    break;
+                case 'sentencecase':
+                    convertedText = toSentenceCase(text);
+                    break;
+                case 'camelcase':
+                    convertedText = toCamelCase(text);
+                    break;
+                case 'snakecase':
+                    convertedText = toSnakeCase(text);
+                    break;
+                case 'kebabcase':
+                    convertedText = toKebabCase(text);
+                    break;
+                case 'alternating':
+                    convertedText = toAlternatingCase(text);
+                    break;
+                default:
+                    convertedText = text;
+            }
+            
+            outputText.value = convertedText;
+            updateStats();
+            Utils.showNotification(`Text converted to ${caseType.replace(/([A-Z])/g, ' $1').trim()}`, 'success');
+        }
+
+        function toTitleCase(text) {
+            return text.toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
+        }
+
+        function toSentenceCase(text) {
+            const sentences = text.split(/[.!?]+/);
+            return sentences.map(sentence => {
+                const trimmed = sentence.trim();
+                if (trimmed.length > 0) {
+                    return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase();
+                }
+                return '';
+            }).join('. ').replace(/\s+$/, '') + (text.match(/[.!?]\s*$/) ? '.' : '');
+        }
+
+        function toCamelCase(text) {
+            return text.replace(/(?:^\w|[A-Z]|\b\w)/g, (word, index) => {
+                return index === 0 ? word.toLowerCase() : word.toUpperCase();
+            }).replace(/\s+/g, '');
+        }
+
+        function toSnakeCase(text) {
+            return text.toLowerCase().replace(/\s+/g, '_').replace(/[^\w_]/g, '');
+        }
+
+        function toKebabCase(text) {
+            return text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+        }
+
+        function toAlternatingCase(text) {
+            return text.split('').map((char, index) => {
+                return index % 2 === 0 ? char.toLowerCase() : char.toUpperCase();
+            }).join('');
+        }
+
+        function reverseText() {
+            const text = inputText.value;
+            if (!text.trim()) {
+                Utils.showNotification('Please enter some text to reverse', 'error');
+                return;
+            }
+            
+            outputText.value = text.split('').reverse().join('');
+            updateStats();
+            Utils.showNotification('Text reversed successfully', 'success');
+        }
+
+        function copyConverted() {
+            const text = outputText.value;
+            if (!text.trim()) {
+                Utils.showNotification('No converted text to copy', 'error');
+                return;
+            }
+            
+            Utils.copyToClipboard(text).then(success => {
+                if (success) {
+                    Utils.showNotification('Converted text copied to clipboard', 'success');
+                } else {
+                    Utils.showNotification('Failed to copy text', 'error');
+                }
+            });
+        }
+
+        function swapText() {
+            const temp = inputText.value;
+            inputText.value = outputText.value;
+            outputText.value = temp;
+            updateStats();
+            Utils.showNotification('Text swapped successfully', 'success');
+        }
+
+        function clearAll() {
+            inputText.value = '';
+            outputText.value = '';
+            updateStats();
+            Utils.showNotification('All text cleared', 'success');
+        }
+
+        function loadExample(type) {
+            let example = '';
+            
+            switch(type) {
+                case 'sentence':
+                    example = "the quick brown fox jumps over the lazy dog. this is a sample sentence for testing case conversion.";
+                    break;
+                case 'paragraph':
+                    example = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.";
+                    break;
+                case 'code':
+                    example = "function calculateSum(a, b) { return a + b; } const result = calculateSum(10, 20); console.log(result);";
+                    break;
+            }
+            
+            inputText.value = example;
+            updateStats();
+            Utils.showNotification('Example loaded', 'success');
+        }
+
+        // Event listeners
+        inputText.addEventListener('input', updateStats);
+        outputText.addEventListener('input', updateStats);
+
+        // Load saved text if exists
+        window.addEventListener('load', function() {
+            const savedInput = localStorage.getItem('case-converter-input');
+            const savedOutput = localStorage.getItem('case-converter-output');
+            
+            if (savedInput) inputText.value = savedInput;
+            if (savedOutput) outputText.value = savedOutput;
+            
+            updateStats();
+        });
+
+        // Save to localStorage
+        inputText.addEventListener('input', function() {
+            localStorage.setItem('case-converter-input', inputText.value);
+        });
+
+        outputText.addEventListener('input', function() {
+            localStorage.setItem('case-converter-output', outputText.value);
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'u':
+                        e.preventDefault();
+                        convertTo('uppercase');
+                        break;
+                    case 'l':
+                        e.preventDefault();
+                        convertTo('lowercase');
+                        break;
+                    case 't':
+                        e.preventDefault();
+                        convertTo('titlecase');
+                        break;
+                    case 's':
+                        e.preventDefault();
+                        convertTo('sentencecase');
+                        break;
+                }
+            }
+        });
+
+        // Initial update
+        updateStats();
+    </script>
+</body>
+</html>

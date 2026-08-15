@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragraph Counter - Free Online Paragraph Counting Tool</title>
+    <meta name="description" content="Free online paragraph counter tool. Count paragraphs in your text instantly. Perfect for writers, students, and content creators.">
+    <meta name="keywords" content="paragraph counter, count paragraphs, paragraph counting tool, text analysis, writing tool, online paragraph counter">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/paragraph-counter.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Paragraph Counter</h1>
+            <p>Count paragraphs in your text instantly with smart formatting detection</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="text-input">Enter Your Text:</label>
+                <textarea 
+                    id="text-input" 
+                    class="form-control" 
+                    placeholder="Type or paste your text here to count paragraphs..."
+                    rows="12"
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Paragraph Detection Options:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="single-line-breaks" checked>
+                        <span>Count single line breaks as paragraphs</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="double-line-breaks" checked>
+                        <span>Count double line breaks as paragraphs</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="ignore-empty-lines" checked>
+                        <span>Ignore empty lines</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="countParagraphs()">Count Paragraphs</button>
+                <button class="btn btn-secondary" onclick="clearText()">Clear</button>
+                <button class="btn btn-secondary" onclick="loadSample()">Load Sample</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Results</h3>
+                <div class="result-details">
+                    <div class="result-item">
+                        <span class="result-label">Total Paragraphs:</span>
+                        <span class="result-value" id="paragraph-count">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Sentences:</span>
+                        <span class="result-value" id="sentence-count">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Words:</span>
+                        <span class="result-value" id="word-count">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Characters:</span>
+                        <span class="result-value" id="char-count">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Average Words per Paragraph:</span>
+                        <span class="result-value" id="avg-words">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Paragraph Breakdown</h3>
+                <div id="paragraph-list" class="paragraph-list">
+                    <p class="text-center text-muted">Paragraphs will appear here after analysis</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Paragraph Analysis</h3>
+                <div class="analysis-grid">
+                    <div class="analysis-item">
+                        <span class="analysis-label">Short Paragraphs (≤50 words):</span>
+                        <span class="analysis-value" id="short-paragraphs">0</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="analysis-label">Medium Paragraphs (51-150 words):</span>
+                        <span class="analysis-value" id="medium-paragraphs">0</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="analysis-label">Long Paragraphs (>150 words):</span>
+                        <span class="analysis-value" id="long-paragraphs">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Writing Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">📝 Ideal Length:</span>
+                        <span class="tip-text">Aim for 3-5 sentences per paragraph for readability</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📝 Consistency:</span>
+                        <span class="tip-text">Maintain consistent paragraph lengths throughout your text</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📝 Topic Focus:</span>
+                        <span class="tip-text">Each paragraph should focus on one main idea</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📝 Transitions:</span>
+                        <span class="tip-text">Use transition words to connect paragraphs smoothly</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const textInput = document.getElementById('text-input');
+        const paragraphCount = document.getElementById('paragraph-count');
+        const sentenceCount = document.getElementById('sentence-count');
+        const wordCount = document.getElementById('word-count');
+        const charCount = document.getElementById('char-count');
+        const avgWords = document.getElementById('avg-words');
+        const paragraphList = document.getElementById('paragraph-list');
+        const shortParagraphs = document.getElementById('short-paragraphs');
+        const mediumParagraphs = document.getElementById('medium-paragraphs');
+        const longParagraphs = document.getElementById('long-paragraphs');
+
+        function countParagraphs() {
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                Utils.showNotification('Please enter some text to analyze', 'error');
+                return;
+            }
+
+            const singleLineBreaks = document.getElementById('single-line-breaks').checked;
+            const doubleLineBreaks = document.getElementById('double-line-breaks').checked;
+            const ignoreEmptyLines = document.getElementById('ignore-empty-lines').checked;
+
+            // Split text into paragraphs based on options
+            let paragraphs = [];
+            
+            if (doubleLineBreaks) {
+                paragraphs = text.split(/\n\s*\n/);
+            } else if (singleLineBreaks) {
+                paragraphs = text.split(/\n/);
+            } else {
+                paragraphs = [text];
+            }
+
+            // Filter empty lines if option is checked
+            if (ignoreEmptyLines) {
+                paragraphs = paragraphs.filter(p => p.trim().length > 0);
+            }
+
+            // Count sentences and words
+            let totalSentences = 0;
+            let totalWords = 0;
+            let shortCount = 0;
+            let mediumCount = 0;
+            let longCount = 0;
+
+            const paragraphData = paragraphs.map(paragraph => {
+                const cleanParagraph = paragraph.trim();
+                const sentences = cleanParagraph.match(/[^.!?]+[.!?]+/g) || [];
+                const words = cleanParagraph.match(/\b\w+\b/g) || [];
+                
+                totalSentences += sentences.length;
+                totalWords += words.length;
+
+                // Categorize by length
+                if (words.length <= 50) shortCount++;
+                else if (words.length <= 150) mediumCount++;
+                else longCount++;
+
+                return {
+                    text: cleanParagraph,
+                    sentences: sentences.length,
+                    words: words.length,
+                    characters: cleanParagraph.length
+                };
+            });
+
+            // Calculate averages
+            const avgWordsValue = paragraphs.length > 0 ? (totalWords / paragraphs.length).toFixed(1) : 0;
+
+            // Update results
+            paragraphCount.textContent = paragraphs.length;
+            sentenceCount.textContent = totalSentences;
+            wordCount.textContent = totalWords;
+            charCount.textContent = text.length;
+            avgWords.textContent = avgWordsValue;
+            shortParagraphs.textContent = shortCount;
+            mediumParagraphs.textContent = mediumCount;
+            longParagraphs.textContent = longCount;
+
+            // Display paragraph breakdown
+            displayParagraphBreakdown(paragraphData);
+
+            Utils.showNotification('Paragraph count completed successfully', 'success');
+        }
+
+        function displayParagraphBreakdown(paragraphs) {
+            if (paragraphs.length === 0) {
+                paragraphList.innerHTML = '<p class="text-center text-muted">No paragraphs found</p>';
+                return;
+            }
+
+            let html = '<div class="paragraphs">';
+            paragraphs.forEach((paragraph, index) => {
+                html += `
+                    <div class="paragraph-item">
+                        <div class="paragraph-header">
+                            <span class="paragraph-number">Paragraph ${index + 1}</span>
+                            <span class="paragraph-stats">${paragraph.words} words, ${paragraph.sentences} sentences</span>
+                        </div>
+                        <div class="paragraph-text">${paragraph.text}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            paragraphList.innerHTML = html;
+        }
+
+        function clearText() {
+            textInput.value = '';
+            paragraphCount.textContent = '0';
+            sentenceCount.textContent = '0';
+            wordCount.textContent = '0';
+            charCount.textContent = '0';
+            avgWords.textContent = '0';
+            shortParagraphs.textContent = '0';
+            mediumParagraphs.textContent = '0';
+            longParagraphs.textContent = '0';
+            paragraphList.innerHTML = '<p class="text-center text-muted">Paragraphs will appear here after analysis</p>';
+            Utils.showNotification('Text cleared', 'success');
+        }
+
+        function loadSample() {
+            const sampleText = `This is the first paragraph of the sample text. It contains multiple sentences to demonstrate how the paragraph counter works. Each paragraph will be analyzed separately.
+
+This is the second paragraph. It has a different length and structure compared to the first one. The tool can handle paragraphs of various lengths and styles.
+
+The third paragraph demonstrates how the tool handles different types of content. It can count sentences, words, and characters accurately for each paragraph.
+
+Finally, this is the fourth paragraph. It shows how the analysis provides detailed statistics for each paragraph, helping writers understand their text structure better.`;
+            
+            textInput.value = sampleText;
+            countParagraphs();
+            Utils.showNotification('Sample text loaded', 'success');
+        }
+
+        // Real-time counting (debounced)
+        let debounceTimer;
+        textInput.addEventListener('input', function() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                if (textInput.value.trim()) {
+                    countParagraphs();
+                }
+            }, 500);
+        });
+
+        // Load saved text from localStorage
+        window.addEventListener('load', function() {
+            const savedText = localStorage.getItem('paragraph-counter-text');
+            if (savedText) {
+                textInput.value = savedText;
+                countParagraphs();
+            }
+        });
+
+        // Save text to localStorage
+        textInput.addEventListener('input', function() {
+            localStorage.setItem('paragraph-counter-text', textInput.value);
+        });
+    </script>
+
+    <style>
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .paragraph-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            background-color: #f8f9fa;
+        }
+
+        .paragraphs {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .paragraph-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 3px solid #667eea;
+        }
+
+        .paragraph-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .paragraph-number {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .paragraph-stats {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .paragraph-text {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .analysis-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .analysis-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .analysis-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .paragraph-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

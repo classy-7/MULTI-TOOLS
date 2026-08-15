@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://YOUR_DOMAIN/sitemap.xml
+
+# Allow search engines to crawl assets for better page rendering
+Allow: /js/
+Allow: /css/
+Allow: /assets/

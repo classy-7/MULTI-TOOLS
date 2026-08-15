@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter & Validator - Free Online JSON Tool</title>
+    <meta name="description" content="Free online JSON formatter and validator. Formats JSON data and validates syntax errors. Perfect for developers.">
+    <meta name="keywords" content="JSON formatter, JSON validator, JSON parser, format JSON, validate JSON, online JSON tool">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/json-formatter.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>JSON Formatter & Validator</h1>
+            <p>Formats JSON data and validates syntax errors</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="json-input">Enter JSON Data:</label>
+                <textarea 
+                    id="json-input" 
+                    class="form-control" 
+                    placeholder="Paste your JSON data here to format and validate..."
+                    rows="15"
+                    spellcheck="false"
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Formatting Options:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="validate-json" checked>
+                        <span>Validate JSON</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="format-json" checked>
+                        <span>Format JSON</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="minify-json">
+                        <span>Minify JSON</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="sort-keys">
+                        <span>Sort Object Keys</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="indent-size">Indent Size:</label>
+                <select id="indent-size" class="form-control">
+                    <option value="2">2 spaces</option>
+                    <option value="4" selected>4 spaces</option>
+                    <option value="tab">Tab</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="processJSON()">Format & Validate</button>
+                <button class="btn btn-secondary" onclick="minifyJSON()">Minify Only</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Formatted JSON</h3>
+                <div class="form-group">
+                    <textarea 
+                        id="formatted-output" 
+                        class="form-control" 
+                        placeholder="Formatted JSON will appear here..."
+                        rows="15"
+                        readonly
+                    ></textarea>
+                </div>
+                <div class="button-group">
+                    <button class="btn" onclick="copyFormatted()">Copy Formatted</button>
+                    <button class="btn btn-secondary" onclick="swapInputOutput()">Swap Input/Output</button>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>JSON Validation Results</h3>
+                <div id="validation-results">
+                    <p class="text-center text-muted">Enter JSON to see validation results</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>JSON Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Original Size:</span>
+                        <span class="stat-value" id="original-size">0 bytes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Formatted Size:</span>
+                        <span class="stat-value" id="formatted-size">0 bytes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Objects:</span>
+                        <span class="stat-value" id="object-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Arrays:</span>
+                        <span class="stat-value" id="array-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>JSON Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">📋 Structure:</span>
+                        <span class="tip-text">JSON uses key-value pairs with objects {} and arrays []</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📋 Syntax:</span>
+                        <span class="tip-text">Strings must use double quotes, not single quotes</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📋 Validation:</span>
+                        <span class="tip-text">Always validate JSON before using in applications</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📋 Tools:</span>
+                        <span class="tip-text">Use linters and validators for complex JSON structures</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const jsonInput = document.getElementById('json-input');
+        const formattedOutput = document.getElementById('formatted-output');
+        const originalSizeEl = document.getElementById('original-size');
+        const formattedSizeEl = document.getElementById('formatted-size');
+        const objectCountEl = document.getElementById('object-count');
+        const arrayCountEl = document.getElementById('array-count');
+        const validationResults = document.getElementById('validation-results');
+        
+        function processJSON() {
+            const json = jsonInput.value;
+            
+            if (!json.trim()) {
+                Utils.showNotification('Please enter JSON data to process', 'error');
+                return;
+            }
+            
+            const validateJSON = document.getElementById('validate-json').checked;
+            const formatJSON = document.getElementById('format-json').checked;
+            const minifyJSON = document.getElementById('minify-json').checked;
+            const sortKeys = document.getElementById('sort-keys').checked;
+            const indentSize = document.getElementById('indent-size').value;
+            
+            let result = json;
+            let validation = { isValid: true, error: null };
+            
+            // Validate JSON
+            if (validateJSON) {
+                try {
+                    const parsed = JSON.parse(json);
+                    
+                    if (formatJSON && !minifyJSON) {
+                        result = JSON.stringify(parsed, sortKeys ? sortObjectKeys : null, getIndentValue(indentSize));
+                    } else if (minifyJSON) {
+                        result = JSON.stringify(parsed);
+                    } else {
+                        result = JSON.stringify(parsed, null, 2);
+                    }
+                } catch (error) {
+                    validation = { isValid: false, error: error.message };
+                }
+            } else {
+                // Just format without validation
+                try {
+                    const parsed = JSON.parse(json);
+                    if (formatJSON && !minifyJSON) {
+                        result = JSON.stringify(parsed, sortKeys ? sortObjectKeys : null, getIndentValue(indentSize));
+                    } else if (minifyJSON) {
+                        result = JSON.stringify(parsed);
+                    }
+                } catch (error) {
+                    validation = { isValid: false, error: error.message };
+                }
+            }
+            
+            // Update output
+            formattedOutput.value = result;
+            updateStatistics(json, result);
+            displayValidationResults(validation);
+            
+            if (validation.isValid) {
+                Utils.showNotification('JSON processed successfully', 'success');
+            } else {
+                Utils.showNotification('JSON validation failed', 'error');
+            }
+        }
+
+        function minifyJSON() {
+            const json = jsonInput.value;
+            
+            if (!json.trim()) {
+                Utils.showNotification('Please enter JSON data to minify', 'error');
+                return;
+            }
+            
+            try {
+                const parsed = JSON.parse(json);
+                const minified = JSON.stringify(parsed);
+                
+                formattedOutput.value = minified;
+                updateStatistics(json, minified);
+                displayValidationResults({ isValid: true, error: null });
+                
+                Utils.showNotification('JSON minified successfully', 'success');
+            } catch (error) {
+                displayValidationResults({ isValid: false, error: error.message });
+                Utils.showNotification('Invalid JSON format', 'error');
+            }
+        }
+
+        function sortObjectKeys(key, value) {
+            if (value && typeof value === 'object' && !Array.isArray(value)) {
+                return Object.keys(value).sort().reduce((sorted, key) => {
+                    sorted[key] = value[key];
+                    return sorted;
+                }, {});
+            }
+            return value;
+        }
+
+        function getIndentValue(indentSize) {
+            switch (indentSize) {
+                case '2':
+                    return 2;
+                case '4':
+                    return 4;
+                case 'tab':
+                    return '\t';
+                default:
+                    return 2;
+            }
+        }
+
+        function updateStatistics(original, formatted) {
+            const originalSize = new Blob([original]).size;
+            const formattedSize = new Blob([formatted]).size;
+            
+            originalSizeEl.textContent = formatBytes(originalSize);
+            formattedSizeEl.textContent = formatBytes(formattedSize);
+            
+            // Count objects and arrays
+            try {
+                const parsed = JSON.parse(original);
+                const counts = countJSONElements(parsed);
+                objectCountEl.textContent = counts.objects;
+                arrayCountEl.textContent = counts.arrays;
+            } catch (error) {
+                objectCountEl.textContent = '0';
+                arrayCountEl.textContent = '0';
+            }
+        }
+
+        function countJSONElements(obj) {
+            let counts = { objects: 0, arrays: 0 };
+            
+            function traverse(element) {
+                if (Array.isArray(element)) {
+                    counts.arrays++;
+                    element.forEach(traverse);
+                } else if (element && typeof element === 'object') {
+                    counts.objects++;
+                    Object.values(element).forEach(traverse);
+                }
+            }
+            
+            traverse(obj);
+            return counts;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) {
+                return bytes + ' bytes';
+            } else if (bytes < 1048576) {
+                return (bytes / 1024).toFixed(2) + ' KB';
+            } else {
+                return (bytes / 1048576).toFixed(2) + ' MB';
+            }
+        }
+
+        function displayValidationResults(validation) {
+            let html = '<div class="validation-status">';
+            
+            if (validation.isValid) {
+                html += '<div class="status-valid">✅ Valid JSON Format</div>';
+            } else {
+                html += '<div class="status-invalid">❌ Invalid JSON Format</div>';
+                html += '<div class="error-details">';
+                html += `<strong>Error:</strong> ${validation.error}`;
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            validationResults.innerHTML = html;
+        }
+
+        function copyFormatted() {
+            const formatted = formattedOutput.value;
+            if (!formatted.trim()) {
+                Utils.showNotification('No formatted JSON to copy', 'error');
+                return;
+            }
+            
+            Utils.copyToClipboard(formatted).then(success => {
+                if (success) {
+                    Utils.showNotification('Formatted JSON copied to clipboard', 'success');
+                } else {
+                    Utils.showNotification('Failed to copy formatted JSON', 'error');
+                }
+            });
+        }
+
+        function swapInputOutput() {
+            const temp = jsonInput.value;
+            jsonInput.value = formattedOutput.value;
+            formattedOutput.value = temp;
+            updateStatistics(temp, formattedOutput.value);
+            Utils.showNotification('Input/Output swapped', 'success');
+        }
+
+        function clearAll() {
+            jsonInput.value = '';
+            formattedOutput.value = '';
+            updateStatistics('', '');
+            validationResults.innerHTML = '<p class="text-center text-muted">Enter JSON to see validation results</p>';
+            Utils.showNotification('All fields cleared', 'success');
+        }
+
+        // Real-time processing
+        let debounceTimer;
+        jsonInput.addEventListener('input', function() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                if (jsonInput.value.trim()) {
+                    processJSON();
+                }
+            }, 1000);
+        });
+
+        // Load sample JSON on page load
+        window.addEventListener('load', function() {
+            const sampleJSON = {
+                "name": "John Doe",
+                "age": 30,
+                "city": "New York",
+                "skills": ["JavaScript", "HTML", "CSS"],
+                "address": {
+                    "street": "123 Main St",
+                    "zip": "10001"
+                }
+            };
+            
+            jsonInput.value = JSON.stringify(sampleJSON);
+            processJSON();
+        });
+    </script>
+
+    <style>
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .stat-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .validation-status {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .status-valid {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-invalid {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .error-details {
+            margin-top: 0.5rem;
+            padding: 0.75rem;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            color: #721c24;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

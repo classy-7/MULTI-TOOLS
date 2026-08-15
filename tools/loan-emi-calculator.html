@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan EMI Calculator - Free Online EMI Calculator Tool</title>
+    <meta name="description" content="Free online loan EMI calculator. Calculate monthly EMI, total interest, and payment schedule for home loans, personal loans, and car loans. Accurate and easy to use.">
+    <meta name="keywords" content="EMI calculator, loan calculator, monthly payment calculator, home loan calculator, personal loan calculator, car loan calculator">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/loan-emi-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Loan EMI Calculator</h1>
+            <p>Calculate monthly EMI based on loan amount, interest rate, and tenure</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="loan-amount">Loan Amount:</label>
+                <div class="input-group">
+                    <input 
+                        type="number" 
+                        id="loan-amount" 
+                        class="form-control" 
+                        placeholder="Enter loan amount"
+                        min="1000"
+                        max="100000000"
+                        step="1000"
+                    >
+                    <select id="currency" class="form-control">
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="INR">INR (₹)</option>
+                        <option value="JPY">JPY (¥)</option>
+                    </select>
+                </div>
+                <div class="amount-presets">
+                    <button class="btn btn-secondary" onclick="setLoanAmount(10000)">$10K</button>
+                    <button class="btn btn-secondary" onclick="setLoanAmount(50000)">$50K</button>
+                    <button class="btn btn-secondary" onclick="setLoanAmount(100000)">$100K</button>
+                    <button class="btn btn-secondary" onclick="setLoanAmount(250000)">$250K</button>
+                    <button class="btn btn-secondary" onclick="setLoanAmount(500000)">$500K</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="interest-rate">Annual Interest Rate:</label>
+                <div class="input-group">
+                    <input 
+                        type="number" 
+                        id="interest-rate" 
+                        class="form-control" 
+                        placeholder="Enter interest rate"
+                        min="0.1"
+                        max="50"
+                        step="0.1"
+                    >
+                    <span class="input-addon">%</span>
+                </div>
+                <div class="rate-presets">
+                    <button class="btn btn-secondary" onclick="setInterestRate(5)">5%</button>
+                    <button class="btn btn-secondary" onclick="setInterestRate(7.5)">7.5%</button>
+                    <button class="btn btn-secondary" onclick="setInterestRate(10)">10%</button>
+                    <button class="btn btn-secondary" onclick="setInterestRate(12.5)">12.5%</button>
+                    <button class="btn btn-secondary" onclick="setInterestRate(15)">15%</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="loan-tenure">Loan Tenure:</label>
+                <div class="input-group">
+                    <input 
+                        type="number" 
+                        id="loan-tenure" 
+                        class="form-control" 
+                        placeholder="Enter loan tenure"
+                        min="1"
+                        max="360"
+                        step="1"
+                    >
+                    <select id="tenure-unit" class="form-control">
+                        <option value="years">Years</option>
+                        <option value="months">Months</option>
+                    </select>
+                </div>
+                <div class="tenure-presets">
+                    <button class="btn btn-secondary" onclick="setLoanTenure(1, 'years')">1 Year</button>
+                    <button class="btn btn-secondary" onclick="setLoanTenure(5, 'years')">5 Years</button>
+                    <button class="btn btn-secondary" onclick="setLoanTenure(10, 'years')">10 Years</button>
+                    <button class="btn btn-secondary" onclick="setLoanTenure(15, 'years')">15 Years</button>
+                    <button class="btn btn-secondary" onclick="setLoanTenure(30, 'years')">30 Years</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="emi-start-date">EMI Start Date (optional):</label>
+                <input 
+                    type="date" 
+                    id="emi-start-date" 
+                    class="form-control"
+                >
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="calculateEMI()">Calculate EMI</button>
+                <button class="btn btn-secondary" onclick="clearForm()">Clear</button>
+                <button class="btn btn-secondary" onclick="generatePDF()">Download Report</button>
+            </div>
+
+            <div id="emi-result" class="result-box" style="display: none;">
+                <h3>EMI Calculation Results</h3>
+                <div class="emi-summary">
+                    <div class="summary-item">
+                        <div class="summary-label">Monthly EMI</div>
+                        <div class="summary-value" id="monthly-emi">$0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Total Interest</div>
+                        <div class="summary-value" id="total-interest">$0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Total Payment</div>
+                        <div class="summary-value" id="total-payment">$0</div>
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <div class="result-item">
+                        <span class="result-label">Loan Amount:</span>
+                        <span class="result-value" id="result-loan-amount">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Rate:</span>
+                        <span class="result-value" id="result-interest-rate">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Loan Tenure:</span>
+                        <span class="result-value" id="result-loan-tenure">0 months</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Amount:</span>
+                        <span class="result-value" id="result-interest-amount">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Principal Amount:</span>
+                        <span class="result-value" id="result-principal-amount">$0</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h4>Payment Breakdown</h4>
+                    <canvas id="payment-chart" width="400" height="200"></canvas>
+                </div>
+
+                <div class="schedule-container">
+                    <h4>Amortization Schedule</h4>
+                    <div class="schedule-controls">
+                        <button class="btn btn-secondary" onclick="showSchedule('yearly')">Yearly View</button>
+                        <button class="btn btn-secondary" onclick="showSchedule('monthly')">Monthly View</button>
+                        <button class="btn btn-secondary" onclick="exportSchedule()">Export CSV</button>
+                    </div>
+                    <div id="amortization-schedule" class="schedule-table">
+                        <!-- Schedule will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Quick Comparisons</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <div class="comparison-title">5% Interest</div>
+                        <div class="comparison-value" id="comparison-5">$0/month</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-title">10% Interest</div>
+                        <div class="comparison-value" id="comparison-10">$0/month</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-title">15% Interest</div>
+                        <div class="comparison-value" id="comparison-15">$0/month</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-title">20% Interest</div>
+                        <div class="comparison-value" id="comparison-20">$0/month</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Calculation History</h3>
+                <div id="calculation-history">
+                    <p class="text-center text-muted">No calculations yet</p>
+                </div>
+                <button class="btn btn-secondary" onclick="clearHistory()">Clear History</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Loan EMI Calculator functionality
+        const loanAmountInput = document.getElementById('loan-amount');
+        const interestRateInput = document.getElementById('interest-rate');
+        const loanTenureInput = document.getElementById('loan-tenure');
+        const tenureUnitSelect = document.getElementById('tenure-unit');
+        const currencySelect = document.getElementById('currency');
+        const emiStartDateInput = document.getElementById('emi-start-date');
+        const emiResult = document.getElementById('emi-result');
+        const monthlyEMI = document.getElementById('monthly-emi');
+        const totalInterest = document.getElementById('total-interest');
+        const totalPayment = document.getElementById('total-payment');
+        const amortizationSchedule = document.getElementById('amortization-schedule');
+        const calculationHistory = document.getElementById('calculation-history');
+
+        let calculationHistoryArray = [];
+        let currentCalculation = null;
+
+        const currencySymbols = {
+            'USD': '$',
+            'EUR': '€',
+            'GBP': '£',
+            'INR': '₹',
+            'JPY': '¥'
+        };
+
+        // Set default date to today
+        emiStartDateInput.value = new Date().toISOString().split('T')[0];
+
+        function setLoanAmount(amount) {
+            loanAmountInput.value = amount;
+        }
+
+        function setInterestRate(rate) {
+            interestRateInput.value = rate;
+        }
+
+        function setLoanTenure(tenure, unit) {
+            loanTenureInput.value = tenure;
+            tenureUnitSelect.value = unit;
+        }
+
+        function getCurrencySymbol() {
+            return currencySymbols[currencySelect.value] || '$';
+        }
+
+        function formatCurrency(amount) {
+            const symbol = getCurrencySymbol();
+            return `${symbol}${Utils.formatNumber(amount.toFixed(2))}`;
+        }
+
+        function calculateEMI() {
+            const principal = parseFloat(loanAmountInput.value);
+            const annualRate = parseFloat(interestRateInput.value);
+            const tenure = parseFloat(loanTenureInput.value);
+            const tenureUnit = tenureUnitSelect.value;
+            
+            if (!principal || !annualRate || !tenure) {
+                Utils.showNotification('Please fill in all loan details', 'error');
+                return;
+            }
+            
+            if (principal <= 0 || annualRate <= 0 || tenure <= 0) {
+                Utils.showNotification('Please enter valid positive values', 'error');
+                return;
+            }
+            
+            // Convert tenure to months
+            const tenureMonths = tenureUnit === 'years' ? tenure * 12 : tenure;
+            
+            // Calculate monthly interest rate
+            const monthlyRate = annualRate / 12 / 100;
+            
+            // Calculate EMI using the formula: EMI = P * r * (1+r)^n / ((1+r)^n - 1)
+            let emi;
+            if (monthlyRate === 0) {
+                emi = principal / tenureMonths;
+            } else {
+                const factor = Math.pow(1 + monthlyRate, tenureMonths);
+                emi = principal * monthlyRate * factor / (factor - 1);
+            }
+            
+            const totalPaymentAmount = emi * tenureMonths;
+            const totalInterestAmount = totalPaymentAmount - principal;
+            
+            currentCalculation = {
+                principal,
+                annualRate,
+                tenure,
+                tenureUnit,
+                tenureMonths,
+                monthlyRate,
+                emi,
+                totalPaymentAmount,
+                totalInterestAmount,
+                currency: currencySelect.value
+            };
+            
+            displayResults();
+            generateAmortizationSchedule();
+            updateComparisons();
+            addToHistory();
+            drawPaymentChart();
+            
+            Utils.showNotification('EMI calculated successfully', 'success');
+        }
+
+        function displayResults() {
+            if (!currentCalculation) return;
+            
+            const { principal, annualRate, tenure, tenureUnit, emi, totalPaymentAmount, totalInterestAmount } = currentCalculation;
+            
+            monthlyEMI.textContent = formatCurrency(emi);
+            totalInterest.textContent = formatCurrency(totalInterestAmount);
+            totalPayment.textContent = formatCurrency(totalPaymentAmount);
+            
+            document.getElementById('result-loan-amount').textContent = formatCurrency(principal);
+            document.getElementById('result-interest-rate').textContent = `${annualRate}% per annum`;
+            document.getElementById('result-loan-tenure').textContent = `${tenure} ${tenureUnit}`;
+            document.getElementById('result-interest-amount').textContent = formatCurrency(totalInterestAmount);
+            document.getElementById('result-principal-amount').textContent = formatCurrency(principal);
+            
+            emiResult.style.display = 'block';
+        }
+
+        function generateAmortizationSchedule() {
+            if (!currentCalculation) return;
+            
+            const { principal, monthlyRate, tenureMonths, emi } = currentCalculation;
+            const schedule = [];
+            let remainingPrincipal = principal;
+            const startDate = new Date(emiStartDateInput.value);
+            
+            for (let month = 1; month <= tenureMonths; month++) {
+                const interestPayment = remainingPrincipal * monthlyRate;
+                const principalPayment = emi - interestPayment;
+                remainingPrincipal -= principalPayment;
+                
+                const paymentDate = new Date(startDate);
+                paymentDate.setMonth(startDate.getMonth() + month);
+                
+                schedule.push({
+                    month,
+                    date: paymentDate.toLocaleDateString(),
+                    emi,
+                    principal: principalPayment,
+                    interest: interestPayment,
+                    balance: Math.max(0, remainingPrincipal)
+                });
+            }
+            
+            currentCalculation.schedule = schedule;
+            showSchedule('yearly');
+        }
+
+        function showSchedule(view) {
+            if (!currentCalculation || !currentCalculation.schedule) return;
+            
+            const schedule = currentCalculation.schedule;
+            let html = '<div class="table-responsive"><table class="schedule-table-data"><thead><tr>';
+            
+            if (view === 'monthly') {
+                html += '<th>Month</th><th>Date</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Balance</th>';
+            } else {
+                html += '<th>Year</th><th>Total EMI</th><th>Total Principal</th><th>Total Interest</th><th>Balance</th>';
+            }
+            
+            html += '</tr></thead><tbody>';
+            
+            if (view === 'monthly') {
+                schedule.forEach((payment, index) => {
+                    if (index % 12 === 0 || index === schedule.length - 1) {
+                        html += `
+                            <tr>
+                                <td>${payment.month}</td>
+                                <td>${payment.date}</td>
+                                <td>${formatCurrency(payment.emi)}</td>
+                                <td>${formatCurrency(payment.principal)}</td>
+                                <td>${formatCurrency(payment.interest)}</td>
+                                <td>${formatCurrency(payment.balance)}</td>
+                            </tr>
+                        `;
+                    }
+                });
+            } else {
+                for (let year = 1; year <= Math.ceil(schedule.length / 12); year++) {
+                    const startIndex = (year - 1) * 12;
+                    const endIndex = Math.min(year * 12, schedule.length);
+                    const yearPayments = schedule.slice(startIndex, endIndex);
+                    
+                    const totalEMI = yearPayments.reduce((sum, p) => sum + p.emi, 0);
+                    const totalPrincipal = yearPayments.reduce((sum, p) => sum + p.principal, 0);
+                    const totalInterest = yearPayments.reduce((sum, p) => sum + p.interest, 0);
+                    const balance = yearPayments[yearPayments.length - 1].balance;
+                    
+                    html += `
+                        <tr>
+                            <td>Year ${year}</td>
+                            <td>${formatCurrency(totalEMI)}</td>
+                            <td>${formatCurrency(totalPrincipal)}</td>
+                            <td>${formatCurrency(totalInterest)}</td>
+                            <td>${formatCurrency(balance)}</td>
+                        </tr>
+                    `;
+                }
+            }
+            
+            html += '</tbody></table></div>';
+            amortizationSchedule.innerHTML = html;
+        }
+
+        function updateComparisons() {
+            if (!currentCalculation) return;
+            
+            const { principal, tenure, tenureUnit } = currentCalculation;
+            const tenureMonths = tenureUnit === 'years' ? tenure * 12 : tenure;
+            
+            [5, 10, 15, 20].forEach(rate => {
+                const monthlyRate = rate / 12 / 100;
+                let emi;
+                
+                if (monthlyRate === 0) {
+                    emi = principal / tenureMonths;
+                } else {
+                    const factor = Math.pow(1 + monthlyRate, tenureMonths);
+                    emi = principal * monthlyRate * factor / (factor - 1);
+                }
+                
+                document.getElementById(`comparison-${rate}`).textContent = formatCurrency(emi);
+            });
+        }
+
+        function drawPaymentChart() {
+            if (!currentCalculation) return;
+            
+            const canvas = document.getElementById('payment-chart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const { principal, totalInterestAmount } = currentCalculation;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw pie chart
+            const total = principal + totalInterestAmount;
+            const principalAngle = (principal / total) * 2 * Math.PI;
+            const interestAngle = (totalInterestAmount / total) * 2 * Math.PI;
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 80;
+            
+            // Draw principal slice
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, -Math.PI/2, -Math.PI/2 + principalAngle);
+            ctx.closePath();
+            ctx.fillStyle = '#667eea';
+            ctx.fill();
+            
+            // Draw interest slice
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, -Math.PI/2 + principalAngle, -Math.PI/2 + principalAngle + interestAngle);
+            ctx.closePath();
+            ctx.fillStyle = '#f39c12';
+            ctx.fill();
+            
+            // Draw legend
+            ctx.fillStyle = '#667eea';
+            ctx.fillRect(20, canvas.height - 40, 15, 15);
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.fillText(`Principal: ${formatCurrency(principal)}`, 40, canvas.height - 30);
+            
+            ctx.fillStyle = '#f39c12';
+            ctx.fillRect(20, canvas.height - 20, 15, 15);
+            ctx.fillStyle = '#333';
+            ctx.fillText(`Interest: ${formatCurrency(totalInterestAmount)}`, 40, canvas.height - 10);
+        }
+
+        function addToHistory() {
+            if (!currentCalculation) return;
+            
+            const { principal, annualRate, tenure, tenureUnit, emi } = currentCalculation;
+            const timestamp = new Date().toLocaleString();
+            
+            calculationHistoryArray.unshift({
+                principal,
+                annualRate,
+                tenure,
+                tenureUnit,
+                emi,
+                timestamp,
+                currency: currencySelect.value
+            });
+            
+            // Keep only last 10 entries
+            if (calculationHistoryArray.length > 10) {
+                calculationHistoryArray = calculationHistoryArray.slice(0, 10);
+            }
+            
+            updateHistoryDisplay();
+            saveHistory();
+        }
+
+        function updateHistoryDisplay() {
+            if (calculationHistoryArray.length === 0) {
+                calculationHistory.innerHTML = '<p class="text-center text-muted">No calculations yet</p>';
+                return;
+            }
+            
+            let html = '<div class="history-list">';
+            calculationHistoryArray.forEach((entry, index) => {
+                const symbol = currencySymbols[entry.currency] || '$';
+                html += `
+                    <div class="history-item">
+                        <div class="history-emi">${symbol}${Utils.formatNumber(entry.emi.toFixed(2))}/month</div>
+                        <div class="history-details">
+                            ${symbol}${Utils.formatNumber(entry.principal)} @ ${entry.annualRate}% for ${entry.tenure} ${entry.tenureUnit}
+                        </div>
+                        <div class="history-time">${entry.timestamp}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            calculationHistory.innerHTML = html;
+        }
+
+        function clearForm() {
+            loanAmountInput.value = '';
+            interestRateInput.value = '';
+            loanTenureInput.value = '';
+            tenureUnitSelect.value = 'years';
+            emiStartDateInput.value = new Date().toISOString().split('T')[0];
+            emiResult.style.display = 'none';
+            currentCalculation = null;
+            Utils.showNotification('Form cleared', 'success');
+        }
+
+        function clearHistory() {
+            calculationHistoryArray = [];
+            updateHistoryDisplay();
+            localStorage.removeItem('loan-calculator-history');
+            Utils.showNotification('Calculation history cleared', 'success');
+        }
+
+        function exportSchedule() {
+            if (!currentCalculation || !currentCalculation.schedule) {
+                Utils.showNotification('No schedule to export', 'error');
+                return;
+            }
+            
+            const schedule = currentCalculation.schedule;
+            let csv = 'Month,Date,EMI,Principal,Interest,Balance\n';
+            
+            schedule.forEach(payment => {
+                csv += `${payment.month},${payment.date},${payment.emi.toFixed(2)},${payment.principal.toFixed(2)},${payment.interest.toFixed(2)},${payment.balance.toFixed(2)}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'loan-amortization-schedule.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            Utils.showNotification('Schedule exported successfully', 'success');
+        }
+
+        function generatePDF() {
+            if (!currentCalculation) {
+                Utils.showNotification('No calculation to export', 'error');
+                return;
+            }
+            
+            // This is a placeholder for PDF generation
+            // In a real implementation, you would use a library like jsPDF
+            Utils.showNotification('PDF export feature coming soon!', 'info');
+        }
+
+        function saveHistory() {
+            localStorage.setItem('loan-calculator-history', JSON.stringify(calculationHistoryArray));
+        }
+
+        // Load history from localStorage
+        window.addEventListener('load', function() {
+            const savedHistory = localStorage.getItem('loan-calculator-history');
+            if (savedHistory) {
+                calculationHistoryArray = JSON.parse(savedHistory);
+                updateHistoryDisplay();
+            }
+        });
+
+        // Auto-save history
+        setInterval(saveHistory, 5000);
+    </script>
+
+    <style>
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .input-group .form-control {
+            flex: 1;
+        }
+
+        .input-addon {
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .amount-presets,
+        .rate-presets,
+        .tenure-presets {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .amount-presets .btn,
+        .rate-presets .btn,
+        .tenure-presets .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .emi-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .summary-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .chart-container {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .chart-container h4 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .schedule-container {
+            margin: 2rem 0;
+        }
+
+        .schedule-container h4 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .schedule-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .schedule-table-data {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .schedule-table-data th,
+        .schedule-table-data td {
+            padding: 0.75rem;
+            text-align: right;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .schedule-table-data th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .schedule-table-data td:first-child {
+            text-align: left;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .comparison-item {
+            text-align: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .comparison-title {
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-emi {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #667eea;
+        }
+
+        .history-details {
+            color: #666;
+        }
+
+        .history-time {
+            font-size: 0.875rem;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .text-muted {
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .emi-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .schedule-controls {
+                flex-direction: column;
+            }
+            
+            .history-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .schedule-table-data {
+                font-size: 0.75rem;
+            }
+            
+            .schedule-table-data th,
+            .schedule-table-data td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</body>
+</html>

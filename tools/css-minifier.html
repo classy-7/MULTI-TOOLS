@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Minifier - Free Online CSS Code Minifier Tool</title>
+    <meta name="description" content="Free online CSS minifier. Compresses CSS by removing whitespace, comments, and unnecessary characters. Optimize your CSS instantly.">
+    <meta name="keywords" content="CSS minifier, CSS compressor, CSS optimizer, minify CSS, online CSS tool, code minifier">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/css-minifier.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>CSS Minifier</h1>
+            <p>Compresses CSS by removing whitespace, comments, and unnecessary characters</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="css-input">Enter CSS Code:</label>
+                <textarea 
+                    id="css-input" 
+                    class="form-control" 
+                    placeholder="Paste your CSS code here to minify..."
+                    rows="15"
+                    spellcheck="false"
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Minification Options:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remove-comments" checked>
+                        <span>Remove Comments</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remove-whitespace" checked>
+                        <span>Remove Extra Whitespace</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remove-last-semicolon" checked>
+                        <span>Remove Last Semicolon</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="optimize-colors" checked>
+                        <span>Optimize Colors</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="minifyCSS()">Minify CSS</button>
+                <button class="btn btn-secondary" onclick="formatCSS()">Format CSS</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Minified CSS</h3>
+                <div class="form-group">
+                    <textarea 
+                        id="minified-output" 
+                        class="form-control" 
+                        placeholder="Minified CSS will appear here..."
+                        rows="15"
+                        readonly
+                    ></textarea>
+                </div>
+                <div class="button-group">
+                    <button class="btn" onclick="copyMinified()">Copy Minified</button>
+                    <button class="btn btn-secondary" onclick="swapInputOutput()">Swap Input/Output</button>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Original Size:</span>
+                        <span class="stat-value" id="original-size">0 bytes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Minified Size:</span>
+                        <span class="stat-value" id="minified-size">0 bytes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Size Reduction:</span>
+                        <span class="stat-value" id="size-reduction">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Compression Ratio:</span>
+                        <span class="stat-value" id="compression-ratio">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>CSS Validation</h3>
+                <div id="validation-results">
+                    <p class="text-center text-muted">Minify CSS to see validation results</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Minification Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">🚀 Performance:</span>
+                        <span class="tip-text">Smaller CSS files load faster and improve page speed</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🔍 SEO:</span>
+                        <span class="tip-text">Minified CSS improves Core Web Vitals scores</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">⚠️ Caution:</span>
+                        <span class="tip-text">Test minified CSS before deploying to production</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">💡 Best Practice:</span>
+                        <span class="tip-text">Keep original CSS for development and debugging</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const cssInput = document.getElementById('css-input');
+        const minifiedOutput = document.getElementById('minified-output');
+        const originalSizeEl = document.getElementById('original-size');
+        const minifiedSizeEl = document.getElementById('minified-size');
+        const sizeReductionEl = document.getElementById('size-reduction');
+        const compressionRatioEl = document.getElementById('compression-ratio');
+        const validationResults = document.getElementById('validation-results');
+        
+        function minifyCSS() {
+            const css = cssInput.value;
+            
+            if (!css.trim()) {
+                Utils.showNotification('Please enter CSS code to minify', 'error');
+                return;
+            }
+            
+            const removeComments = document.getElementById('remove-comments').checked;
+            const removeWhitespace = document.getElementById('remove-whitespace').checked;
+            const removeLastSemicolon = document.getElementById('remove-last-semicolon').checked;
+            const optimizeColors = document.getElementById('optimize-colors').checked;
+            
+            let minified = css;
+            
+            // Remove comments
+            if (removeComments) {
+                minified = minified.replace(/\/\*[\s\S]*?\*\//g, '');
+            }
+            
+            // Remove extra whitespace
+            if (removeWhitespace) {
+                minified = minified.replace(/\s+/g, ' ');
+                minified = minified.replace(/^\s+|\s+$/g, '');
+                minified = minified.replace(/\s*{\s*/g, '{');
+                minified = minified.replace(/\s*}\s*/g, '}');
+                minified = minified.replace(/\s*;\s*/g, ';');
+                minified = minified.replace(/\s*:\s*/g, ':');
+                minified = minified.replace(/\s*,\s*/g, ',');
+            }
+            
+            // Remove last semicolon
+            if (removeLastSemicolon) {
+                minified = minified.replace(/;}/g, '}');
+            }
+            
+            // Optimize colors
+            if (optimizeColors) {
+                minified = minified.replace(/#([0-9a-fA-F])\1([0-9a-fA-F])\2([0-9a-fA-F])\3/g, '#$1$2$3');
+            }
+            
+            // Update output
+            minifiedOutput.value = minified;
+            updateStatistics(css, minified);
+            validateCSS(minified);
+            
+            Utils.showNotification('CSS minified successfully', 'success');
+        }
+
+        function formatCSS() {
+            const css = cssInput.value;
+            
+            if (!css.trim()) {
+                Utils.showNotification('Please enter CSS code to format', 'error');
+                return;
+            }
+            
+            // Basic CSS formatting
+            let formatted = css
+                .replace(/}/g, '}\n')
+                .replace(/{/g, ' {\n  ')
+                .replace(/;/g, ';\n  ')
+                .replace(/^\s+|\s+$/g, '');
+            
+            // Update output
+            minifiedOutput.value = formatted;
+            updateStatistics(css, formatted);
+            
+            Utils.showNotification('CSS formatted successfully', 'success');
+        }
+
+        function updateStatistics(original, minified) {
+            const originalSize = new Blob([original]).size;
+            const minifiedSize = new Blob([minified]).size;
+            const sizeReduction = originalSize > 0 ? ((originalSize - minifiedSize) / originalSize * 100).toFixed(2) : 0;
+            const compressionRatio = originalSize > 0 ? ((minifiedSize / originalSize) * 100).toFixed(2) : 0;
+            
+            originalSizeEl.textContent = formatBytes(originalSize);
+            minifiedSizeEl.textContent = formatBytes(minifiedSize);
+            sizeReductionEl.textContent = sizeReduction + '%';
+            compressionRatioEl.textContent = compressionRatio + '%';
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) {
+                return bytes + ' bytes';
+            } else if (bytes < 1048576) {
+                return (bytes / 1024).toFixed(2) + ' KB';
+            } else {
+                return (bytes / 1048576).toFixed(2) + ' MB';
+            }
+        }
+
+        function validateCSS(css) {
+            const validation = validateCSSStructure(css);
+            displayValidationResults(validation);
+        }
+
+        function validateCSSStructure(css) {
+            const issues = [];
+            
+            // Check for unclosed braces
+            const openBraces = (css.match(/{/g) || []).length;
+            const closeBraces = (css.match(/}/g) || []).length;
+            
+            if (openBraces !== closeBraces) {
+                issues.push('Mismatched braces');
+            }
+            
+            // Check for common issues
+            if (css.includes('!important') && css.split('!important').length > 5) {
+                issues.push('Too many !important declarations');
+            }
+            
+            return {
+                isValid: issues.length === 0,
+                issues: issues
+            };
+        }
+
+        function displayValidationResults(validation) {
+            let html = '<div class="validation-status">';
+            
+            if (validation.isValid) {
+                html += '<div class="status-valid">✅ Valid CSS Structure</div>';
+            } else {
+                html += '<div class="status-invalid">⚠️ CSS Issues Found</div>';
+                html += '<ul class="issues-list">';
+                validation.issues.forEach(issue => {
+                    html += `<li class="issue-item">${issue}</li>`;
+                });
+                html += '</ul>';
+            }
+            
+            html += '</div>';
+            validationResults.innerHTML = html;
+        }
+
+        function copyMinified() {
+            const minified = minifiedOutput.value;
+            if (!minified.trim()) {
+                Utils.showNotification('No minified CSS to copy', 'error');
+                return;
+            }
+            
+            Utils.copyToClipboard(minified).then(success => {
+                if (success) {
+                    Utils.showNotification('Minified CSS copied to clipboard', 'success');
+                } else {
+                    Utils.showNotification('Failed to copy minified CSS', 'error');
+                }
+            });
+        }
+
+        function swapInputOutput() {
+            const temp = cssInput.value;
+            cssInput.value = minifiedOutput.value;
+            minifiedOutput.value = temp;
+            updateStatistics(temp, minifiedOutput.value);
+            Utils.showNotification('Input/Output swapped', 'success');
+        }
+
+        function clearAll() {
+            cssInput.value = '';
+            minifiedOutput.value = '';
+            updateStatistics('', '');
+            validationResults.innerHTML = '<p class="text-center text-muted">Minify CSS to see validation results</p>';
+            Utils.showNotification('All fields cleared', 'success');
+        }
+
+        // Real-time statistics update
+        cssInput.addEventListener('input', function() {
+            if (cssInput.value) {
+                const minified = minifiedOutput.value;
+                if (minified) {
+                    updateStatistics(cssInput.value, minified);
+                }
+            }
+        });
+
+        minifiedOutput.addEventListener('input', function() {
+            if (minifiedOutput.value) {
+                const original = cssInput.value;
+                if (original) {
+                    updateStatistics(original, minifiedOutput.value);
+                }
+            }
+        });
+    </script>
+
+    <style>
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .stat-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .validation-status {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .status-valid {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-invalid {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .issues-list {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .issue-item {
+            color: #721c24;
+            margin-bottom: 0.25rem;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

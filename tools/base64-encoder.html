@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Encoder / Decoder - Free Online Base64 Tool</title>
+    <meta name="description" content="Free online Base64 encoder and decoder. Encode and decode Base64 strings accurately. Perfect for developers.">
+    <meta name="keywords" content="Base64 encoder, Base64 decoder, encode Base64, decode Base64, online Base64 tool">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/base64-encoder.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Base64 Encoder / Decoder</h1>
+            <p>Encodes and decodes Base64 strings accurately</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="input-text">Input Text:</label>
+                <textarea 
+                    id="input-text" 
+                    class="form-control" 
+                    placeholder="Enter text or Base64 string to encode/decode..."
+                    rows="10"
+                ></textarea>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="encodeBase64()">Encode to Base64</button>
+                <button class="btn btn-secondary" onclick="decodeBase64()">Decode from Base64</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Output Result</h3>
+                <div class="form-group">
+                    <textarea 
+                        id="output-text" 
+                        class="form-control" 
+                        placeholder="Result will appear here..."
+                        rows="10"
+                        readonly
+                    ></textarea>
+                </div>
+                <div class="button-group">
+                    <button class="btn" onclick="copyResult()">Copy Result</button>
+                    <button class="btn btn-secondary" onclick="swapInputOutput()">Swap Input/Output</button>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Validation Results</h3>
+                <div id="validation-results">
+                    <p class="text-center text-muted">Enter text to see validation results</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Base64 Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">🔤 Encoding:</span>
+                        <span class="tip-text">Base64 converts binary data to ASCII string format</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🔤 Usage:</span>
+                        <span class="tip-text">Commonly used for data transmission and storage</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function encodeBase64() {
+            const input = document.getElementById('input-text').value;
+            
+            if (!input.trim()) {
+                Utils.showNotification('Please enter text to encode', 'error');
+                return;
+            }
+            
+            try {
+                const encoded = btoa(unescape(encodeURIComponent(input)));
+                document.getElementById('output-text').value = encoded;
+                displayValidationResults(true, 'Successfully encoded to Base64');
+                Utils.showNotification('Text encoded successfully', 'success');
+            } catch (error) {
+                displayValidationResults(false, 'Failed to encode text');
+                Utils.showNotification('Failed to encode text', 'error');
+            }
+        }
+
+        function decodeBase64() {
+            const input = document.getElementById('input-text').value;
+            
+            if (!input.trim()) {
+                Utils.showNotification('Please enter Base64 to decode', 'error');
+                return;
+            }
+            
+            try {
+                const decoded = decodeURIComponent(escape(atob(input)));
+                document.getElementById('output-text').value = decoded;
+                displayValidationResults(true, 'Successfully decoded from Base64');
+                Utils.showNotification('Base64 decoded successfully', 'success');
+            } catch (error) {
+                displayValidationResults(false, 'Invalid Base64 format');
+                Utils.showNotification('Invalid Base64 format', 'error');
+            }
+        }
+
+        function displayValidationResults(isValid, message) {
+            const validationResults = document.getElementById('validation-results');
+            const statusClass = isValid ? 'status-valid' : 'status-invalid';
+            const icon = isValid ? '✅' : '❌';
+            
+            validationResults.innerHTML = `
+                <div class="validation-status ${statusClass}">
+                    ${icon} ${message}
+                </div>
+            `;
+        }
+
+        function copyResult() {
+            const output = document.getElementById('output-text').value;
+            
+            if (!output.trim()) {
+                Utils.showNotification('No result to copy', 'error');
+                return;
+            }
+            
+            Utils.copyToClipboard(output).then(success => {
+                if (success) {
+                    Utils.showNotification('Result copied to clipboard', 'success');
+                } else {
+                    Utils.showNotification('Failed to copy result', 'error');
+                }
+            });
+        }
+
+        function swapInputOutput() {
+            const input = document.getElementById('input-text');
+            const output = document.getElementById('output-text');
+            
+            const temp = input.value;
+            input.value = output.value;
+            output.value = temp;
+            
+            Utils.showNotification('Input/Output swapped', 'success');
+        }
+
+        function clearAll() {
+            document.getElementById('input-text').value = '';
+            document.getElementById('output-text').value = '';
+            document.getElementById('validation-results').innerHTML = '<p class="text-center text-muted">Enter text to see validation results</p>';
+            Utils.showNotification('All fields cleared', 'success');
+        }
+    </script>
+
+    <style>
+        .validation-status {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .status-valid {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-invalid {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

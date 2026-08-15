@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter - Free Online Character Count Tool</title>
+    <meta name="description" content="Free online character counter tool. Count characters with and without spaces. Perfect for social media posts, SMS, and character-limited text.">
+    <meta name="keywords" content="character counter, character count, online character counter, free character counter, text length">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/character-counter.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Character Counter</h1>
+            <p>Count characters with and without spaces in real-time</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="text-input">Enter or paste your text:</label>
+                <textarea 
+                    id="text-input" 
+                    class="form-control" 
+                    placeholder="Start typing or paste your text here to count characters..."
+                    rows="10"
+                    autofocus
+                ></textarea>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="clearText()">Clear Text</button>
+                <button class="btn btn-secondary" onclick="copyText()">Copy Text</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Character Count Results</h3>
+                <div class="result-item">
+                    <span class="result-label">Total Characters:</span>
+                    <span class="result-value" id="total-chars">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Characters (no spaces):</span>
+                    <span class="result-value" id="chars-no-spaces">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Characters (no punctuation):</span>
+                    <span class="result-value" id="chars-no-punctuation">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Alphabetic Characters:</span>
+                    <span class="result-value" id="alphabetic-chars">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Numeric Characters:</span>
+                    <span class="result-value" id="numeric-chars">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Spaces:</span>
+                    <span class="result-value" id="spaces">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Lines:</span>
+                    <span class="result-value" id="lines">0</span>
+                </div>
+            </div>
+
+            <div class="result-box mt-3">
+                <h3>Popular Limits</h3>
+                <div class="result-item">
+                    <span class="result-label">Twitter/X (280 chars):</span>
+                    <span class="result-value" id="twitter-limit">280 remaining</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">SMS (160 chars):</span>
+                    <span class="result-value" id="sms-limit">160 remaining</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">LinkedIn Post (3000 chars):</span>
+                    <span class="result-value" id="linkedin-limit">3000 remaining</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Instagram Bio (150 chars):</span>
+                    <span class="result-value" id="instagram-limit">150 remaining</span>
+                </div>
+            </div>
+
+            <div class="result-box mt-3">
+                <h3>Character Distribution</h3>
+                <div id="char-distribution">
+                    <canvas id="charChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Character Counter functionality
+        const textInput = document.getElementById('text-input');
+        const totalCharsEl = document.getElementById('total-chars');
+        const charsNoSpacesEl = document.getElementById('chars-no-spaces');
+        const charsNoPunctuationEl = document.getElementById('chars-no-punctuation');
+        const alphabeticCharsEl = document.getElementById('alphabetic-chars');
+        const numericCharsEl = document.getElementById('numeric-chars');
+        const spacesEl = document.getElementById('spaces');
+        const linesEl = document.getElementById('lines');
+        const twitterLimitEl = document.getElementById('twitter-limit');
+        const smsLimitEl = document.getElementById('sms-limit');
+        const linkedinLimitEl = document.getElementById('linkedin-limit');
+        const instagramLimitEl = document.getElementById('instagram-limit');
+
+        // Debounced update function
+        const updateStats = Utils.debounce(function() {
+            const text = textInput.value;
+            
+            // Basic character counts
+            const totalChars = text.length;
+            const charsNoSpaces = text.replace(/\s/g, '').length;
+            const charsNoPunctuation = text.replace(/[^\w\s]/g, '').length;
+            const alphabeticChars = text.replace(/[^a-zA-Z]/g, '').length;
+            const numericChars = text.replace(/[^0-9]/g, '').length;
+            const spaces = text.replace(/[^\s]/g, '').length;
+            const lines = text.split('\n').length;
+            
+            // Update display
+            totalCharsEl.textContent = Utils.formatNumber(totalChars);
+            charsNoSpacesEl.textContent = Utils.formatNumber(charsNoSpaces);
+            charsNoPunctuationEl.textContent = Utils.formatNumber(charsNoPunctuation);
+            alphabeticCharsEl.textContent = Utils.formatNumber(alphabeticChars);
+            numericCharsEl.textContent = Utils.formatNumber(numericChars);
+            spacesEl.textContent = Utils.formatNumber(spaces);
+            linesEl.textContent = Utils.formatNumber(lines);
+            
+            // Update popular limits
+            updateLimits(totalChars);
+            
+            // Update character distribution
+            updateCharDistribution(text);
+        }, 300);
+
+        function updateLimits(totalChars) {
+            const twitterRemaining = Math.max(0, 280 - totalChars);
+            const smsRemaining = Math.max(0, 160 - totalChars);
+            const linkedinRemaining = Math.max(0, 3000 - totalChars);
+            const instagramRemaining = Math.max(0, 150 - totalChars);
+            
+            twitterLimitEl.textContent = `${Utils.formatNumber(twitterRemaining)} remaining`;
+            smsLimitEl.textContent = `${Utils.formatNumber(smsRemaining)} remaining`;
+            linkedinLimitEl.textContent = `${Utils.formatNumber(linkedinRemaining)} remaining`;
+            instagramLimitEl.textContent = `${Utils.formatNumber(instagramRemaining)} remaining`;
+            
+            // Color code based on remaining characters
+            twitterLimitEl.style.color = twitterRemaining < 50 ? '#dc3545' : twitterRemaining < 100 ? '#ffc107' : '#28a745';
+            smsLimitEl.style.color = smsRemaining < 20 ? '#dc3545' : smsRemaining < 50 ? '#ffc107' : '#28a745';
+            linkedinLimitEl.style.color = linkedinRemaining < 100 ? '#dc3545' : linkedinRemaining < 500 ? '#ffc107' : '#28a745';
+            instagramLimitEl.style.color = instagramRemaining < 20 ? '#dc3545' : instagramRemaining < 50 ? '#ffc107' : '#28a745';
+        }
+
+        function updateCharDistribution(text) {
+            const canvas = document.getElementById('charChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const charCount = {};
+            
+            // Count character types
+            for (let char of text) {
+                if (/[a-zA-Z]/.test(char)) {
+                    charCount.letters = (charCount.letters || 0) + 1;
+                } else if (/[0-9]/.test(char)) {
+                    charCount.numbers = (charCount.numbers || 0) + 1;
+                } else if (/\s/.test(char)) {
+                    charCount.spaces = (charCount.spaces || 0) + 1;
+                } else if (/[^\w\s]/.test(char)) {
+                    charCount.punctuation = (charCount.punctuation || 0) + 1;
+                } else {
+                    charCount.other = (charCount.other || 0) + 1;
+                }
+            }
+            
+            // Simple bar chart visualization
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const categories = ['letters', 'numbers', 'spaces', 'punctuation', 'other'];
+            const colors = ['#667eea', '#28a745', '#ffc107', '#dc3545', '#6c757d'];
+            const barWidth = 60;
+            const barSpacing = 20;
+            const maxValue = Math.max(...Object.values(charCount), 1);
+            
+            categories.forEach((category, index) => {
+                const value = charCount[category] || 0;
+                const barHeight = (value / maxValue) * 150;
+                const x = index * (barWidth + barSpacing) + 40;
+                const y = 170 - barHeight;
+                
+                // Draw bar
+                ctx.fillStyle = colors[index];
+                ctx.fillRect(x, y, barWidth, barHeight);
+                
+                // Draw label
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(category.charAt(0).toUpperCase() + category.slice(1), x + barWidth/2, 190);
+                
+                // Draw value
+                ctx.fillText(value.toString(), x + barWidth/2, y - 5);
+            });
+        }
+
+        // Clear text function
+        function clearText() {
+            textInput.value = '';
+            updateStats();
+            Utils.showNotification('Text cleared successfully', 'success');
+        }
+
+        // Copy text function
+        async function copyText() {
+            const text = textInput.value;
+            if (!text.trim()) {
+                Utils.showNotification('No text to copy', 'error');
+                return;
+            }
+            
+            const success = await Utils.copyToClipboard(text);
+            if (success) {
+                Utils.showNotification('Text copied to clipboard', 'success');
+            } else {
+                Utils.showNotification('Failed to copy text', 'error');
+            }
+        }
+
+        // Event listener for real-time updates
+        textInput.addEventListener('input', updateStats);
+
+        // Load saved text if exists
+        window.addEventListener('load', function() {
+            const savedText = localStorage.getItem('character-counter-text');
+            if (savedText) {
+                textInput.value = savedText;
+                updateStats();
+            }
+        });
+
+        // Save text to localStorage
+        textInput.addEventListener('input', function() {
+            localStorage.setItem('character-counter-text', textInput.value);
+        });
+
+        // Initial update
+        updateStats();
+    </script>
+</body>
+</html>

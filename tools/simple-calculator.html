@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator - Free Online Basic Calculator</title>
+    <meta name="description" content="Free online simple calculator. Perform basic arithmetic operations instantly. Perfect for quick calculations.">
+    <meta name="keywords" content="simple calculator, basic calculator, online calculator, arithmetic calculator, math calculator, free calculator">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/simple-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Simple Calculator</h1>
+            <p>Perform basic arithmetic operations (addition, subtraction, multiplication, division)</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="calculator-container">
+                <div class="calculator-display">
+                    <div class="display-history" id="history"></div>
+                    <div class="display-current" id="display">0</div>
+                </div>
+                
+                <div class="calculator-buttons">
+                    <!-- Row 1 -->
+                    <div class="button-row">
+                        <button class="btn-calc btn-clear" onclick="clearAll()">AC</button>
+                        <button class="btn-calc btn-clear" onclick="clearEntry()">C</button>
+                        <button class="btn-calc btn-operator" onclick="deleteLast()">⌫</button>
+                        <button class="btn-calc btn-operator" onclick="appendOperator('/')">÷</button>
+                    </div>
+                    
+                    <!-- Row 2 -->
+                    <div class="button-row">
+                        <button class="btn-calc btn-number" onclick="appendNumber('7')">7</button>
+                        <button class="btn-calc btn-number" onclick="appendNumber('8')">8</button>
+                        <button class="btn-calc btn-number" onclick="appendNumber('9')">9</button>
+                        <button class="btn-calc btn-operator" onclick="appendOperator('*')">×</button>
+                    </div>
+                    
+                    <!-- Row 3 -->
+                    <div class="button-row">
+                        <button class="btn-calc btn-number" onclick="appendNumber('4')">4</button>
+                        <button class="btn-calc btn-number" onclick="appendNumber('5')">5</button>
+                        <button class="btn-calc btn-number" onclick="appendNumber('6')">6</button>
+                        <button class="btn-calc btn-operator" onclick="appendOperator('-')">−</button>
+                    </div>
+                    
+                    <!-- Row 4 -->
+                    <div class="button-row">
+                        <button class="btn-calc btn-number" onclick="appendNumber('1')">1</button>
+                        <button class="btn-calc btn-number" onclick="appendNumber('2')">2</button>
+                        <button class="btn-calc btn-number" onclick="appendNumber('3')">3</button>
+                        <button class="btn-calc btn-operator" onclick="appendOperator('+')">+</button>
+                    </div>
+                    
+                    <!-- Row 5 -->
+                    <div class="button-row">
+                        <button class="btn-calc btn-number btn-zero" onclick="appendNumber('0')">0</button>
+                        <button class="btn-calc btn-decimal" onclick="appendDecimal()">.</button>
+                        <button class="btn-calc btn-equals" onclick="calculate()">=</button>
+                        <button class="btn-calc btn-operator" onclick="toggleSign()">±</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Calculation History</h3>
+                <div id="calculation-history" class="history-display">
+                    <p class="text-center text-muted">Calculation history will appear here</p>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="clearHistory()">Clear History</button>
+                    <button class="btn btn-secondary" onclick="copyHistory()">Copy History</button>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Memory Functions</h3>
+                <div class="memory-display">
+                    <div class="memory-item">
+                        <span class="memory-label">Memory (M):</span>
+                        <span class="memory-value" id="memory-value">0</span>
+                    </div>
+                    <div class="memory-buttons">
+                        <button class="btn-calc btn-memory" onclick="memoryClear()">MC</button>
+                        <button class="btn-calc btn-memory" onclick="memoryRecall()">MR</button>
+                        <button class="btn-calc btn-memory" onclick="memoryAdd()">M+</button>
+                        <button class="btn-calc btn-memory" onclick="memorySubtract()">M−</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Calculator Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">⌨️ Keyboard Support:</span>
+                        <span class="tip-text">Use your keyboard for faster calculations</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">⌨️ Shortcuts:</span>
+                        <span class="tip-text">Enter for equals, Escape for clear, Backspace to delete</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">⌨️ Memory:</span>
+                        <span class="tip-text">Use memory functions to store and recall values</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">⌨️ History:</span>
+                        <span class="tip-text">View and copy your calculation history</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let currentValue = '0';
+        let previousValue = '';
+        let currentOperator = '';
+        let shouldResetDisplay = false;
+        let memory = 0;
+        let history = [];
+
+        const display = document.getElementById('display');
+        const historyDisplay = document.getElementById('history');
+        const calculationHistory = document.getElementById('calculation-history');
+        const memoryValue = document.getElementById('memory-value');
+
+        function updateDisplay() {
+            display.textContent = currentValue;
+        }
+
+        function updateHistoryDisplay() {
+            if (previousValue && currentOperator) {
+                historyDisplay.textContent = `${previousValue} ${currentOperator}`;
+            } else {
+                historyDisplay.textContent = '';
+            }
+        }
+
+        function appendNumber(number) {
+            if (shouldResetDisplay) {
+                currentValue = '0';
+                shouldResetDisplay = false;
+            }
+            
+            if (currentValue === '0') {
+                currentValue = number;
+            } else {
+                currentValue += number;
+            }
+            
+            updateDisplay();
+        }
+
+        function appendDecimal() {
+            if (shouldResetDisplay) {
+                currentValue = '0';
+                shouldResetDisplay = false;
+            }
+            
+            if (!currentValue.includes('.')) {
+                currentValue += '.';
+                updateDisplay();
+            }
+        }
+
+        function appendOperator(operator) {
+            if (currentOperator && !shouldResetDisplay) {
+                calculate();
+            }
+            
+            previousValue = currentValue;
+            currentOperator = operator;
+            shouldResetDisplay = true;
+            updateHistoryDisplay();
+        }
+
+        function calculate() {
+            if (!previousValue || !currentOperator) {
+                return;
+            }
+            
+            const prev = parseFloat(previousValue);
+            const current = parseFloat(currentValue);
+            let result;
+            
+            switch (currentOperator) {
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '*':
+                    result = prev * current;
+                    break;
+                case '/':
+                    result = current !== 0 ? prev / current : 'Error';
+                    break;
+            }
+            
+            if (result === 'Error') {
+                currentValue = 'Error';
+            } else {
+                currentValue = result.toString();
+                addToHistory(previousValue, currentOperator, current, result);
+            }
+            
+            updateDisplay();
+            updateHistoryDisplay();
+            
+            previousValue = '';
+            currentOperator = '';
+            shouldResetDisplay = true;
+        }
+
+        function clearAll() {
+            currentValue = '0';
+            previousValue = '';
+            currentOperator = '';
+            shouldResetDisplay = false;
+            updateDisplay();
+            updateHistoryDisplay();
+        }
+
+        function clearEntry() {
+            currentValue = '0';
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (currentValue.length > 1) {
+                currentValue = currentValue.slice(0, -1);
+            } else {
+                currentValue = '0';
+            }
+            updateDisplay();
+        }
+
+        function toggleSign() {
+            if (currentValue !== '0' && currentValue !== 'Error') {
+                if (currentValue.startsWith('-')) {
+                    currentValue = currentValue.slice(1);
+                } else {
+                    currentValue = '-' + currentValue;
+                }
+                updateDisplay();
+            }
+        }
+
+        function memoryClear() {
+            memory = 0;
+            memoryValue.textContent = memory;
+            Utils.showNotification('Memory cleared', 'success');
+        }
+
+        function memoryRecall() {
+            currentValue = memory.toString();
+            shouldResetDisplay = true;
+            updateDisplay();
+            Utils.showNotification('Memory recalled', 'success');
+        }
+
+        function memoryAdd() {
+            const current = parseFloat(currentValue);
+            if (!isNaN(current)) {
+                memory += current;
+                memoryValue.textContent = memory;
+                Utils.showNotification('Added to memory', 'success');
+            }
+        }
+
+        function memorySubtract() {
+            const current = parseFloat(currentValue);
+            if (!isNaN(current)) {
+                memory -= current;
+                memoryValue.textContent = memory;
+                Utils.showNotification('Subtracted from memory', 'success');
+            }
+        }
+
+        function addToHistory(prev, operator, current, result) {
+            const calculation = `${prev} ${operator} ${current} = ${result}`;
+            history.unshift(calculation);
+            if (history.length > 10) {
+                history.pop();
+            }
+            displayHistory();
+        }
+
+        function displayHistory() {
+            if (history.length === 0) {
+                calculationHistory.innerHTML = '<p class="text-center text-muted">Calculation history will appear here</p>';
+                return;
+            }
+            
+            let html = '<div class="history-list">';
+            history.forEach((calc, index) => {
+                html += `
+                    <div class="history-item">
+                        <span class="history-calc">${calc}</span>
+                        <button class="btn-small" onclick="useHistoryResult(${index})">Use</button>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            calculationHistory.innerHTML = html;
+        }
+
+        function useHistoryResult(index) {
+            const calc = history[index];
+            const result = calc.split('=')[1].trim();
+            currentValue = result;
+            shouldResetDisplay = true;
+            updateDisplay();
+            Utils.showNotification('Result loaded from history', 'success');
+        }
+
+        function clearHistory() {
+            history = [];
+            displayHistory();
+            Utils.showNotification('History cleared', 'success');
+        }
+
+        function copyHistory() {
+            if (history.length === 0) {
+                Utils.showNotification('No history to copy', 'error');
+                return;
+            }
+            
+            const historyText = history.join('\n');
+            Utils.copyToClipboard(historyText).then(success => {
+                if (success) {
+                    Utils.showNotification('History copied to clipboard', 'success');
+                } else {
+                    Utils.showNotification('Failed to copy history', 'error');
+                }
+            });
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', function(event) {
+            const key = event.key;
+            
+            if (key >= '0' && key <= '9') {
+                appendNumber(key);
+            } else if (key === '.') {
+                appendDecimal();
+            } else if (key === '+') {
+                appendOperator('+');
+            } else if (key === '-') {
+                appendOperator('-');
+            } else if (key === '*') {
+                appendOperator('*');
+            } else if (key === '/') {
+                event.preventDefault();
+                appendOperator('/');
+            } else if (key === 'Enter' || key === '=') {
+                calculate();
+            } else if (key === 'Escape') {
+                clearAll();
+            } else if (key === 'Backspace') {
+                deleteLast();
+            }
+        });
+
+        // Initialize display
+        updateDisplay();
+        updateHistoryDisplay();
+        memoryValue.textContent = memory;
+    </script>
+
+    <style>
+        .calculator-container {
+            max-width: 400px;
+            margin: 0 auto 2rem;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .calculator-display {
+            background-color: #333;
+            color: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: right;
+            font-family: 'Courier New', monospace;
+        }
+
+        .display-history {
+            font-size: 0.875rem;
+            color: #999;
+            min-height: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .display-current {
+            font-size: 1.5rem;
+            font-weight: 600;
+            min-height: 2rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .calculator-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .button-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .btn-calc {
+            padding: 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: white;
+            color: #333;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-calc:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-calc:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-number {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .btn-number:hover {
+            background-color: #5a6fd8;
+        }
+
+        .btn-operator {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-operator:hover {
+            background-color: #218838;
+        }
+
+        .btn-equals {
+            background-color: #ffc107;
+            color: #333;
+            grid-column: span 2;
+        }
+
+        .btn-equals:hover {
+            background-color: #e0a800;
+        }
+
+        .btn-clear {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background-color: #c82333;
+        }
+
+        .btn-decimal {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-decimal:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-zero {
+            grid-column: span 2;
+        }
+
+        .btn-memory {
+            background-color: #17a2b8;
+            color: white;
+            font-size: 0.875rem;
+            padding: 0.75rem;
+        }
+
+        .btn-memory:hover {
+            background-color: #138496;
+        }
+
+        .btn-small {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-small:hover {
+            background-color: #5a6fd8;
+        }
+
+        .history-display {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            background-color: white;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .history-calc {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .memory-display {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .memory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .memory-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .memory-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .memory-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-container {
+                max-width: 100%;
+                margin: 0 1rem 2rem;
+            }
+
+            .button-row {
+                gap: 0.25rem;
+            }
+
+            .btn-calc {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

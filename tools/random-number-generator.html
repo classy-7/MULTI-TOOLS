@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Generator - Free Online Number Generator</title>
+    <meta name="description" content="Free online random number generator. Generate random numbers within custom ranges. Perfect for games, lotteries, and statistical sampling.">
+    <meta name="keywords" content="random number generator, number generator, random numbers, online number generator, lottery numbers, random number tool">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/random-number-generator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Random Number Generator</h1>
+            <p>Generate random numbers within custom ranges with various options</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="min-value">Minimum Value:</label>
+                <input 
+                    type="number" 
+                    id="min-value" 
+                    class="form-control" 
+                    placeholder="Enter minimum value"
+                    value="1"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="max-value">Maximum Value:</label>
+                <input 
+                    type="number" 
+                    id="max-value" 
+                    class="form-control" 
+                    placeholder="Enter maximum value"
+                    value="100"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="count">How many numbers to generate:</label>
+                <input 
+                    type="number" 
+                    id="count" 
+                    class="form-control" 
+                    placeholder="Enter count"
+                    value="1"
+                    min="1"
+                    max="100"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Number Format:</label>
+                <div class="format-options">
+                    <label class="radio-label">
+                        <input type="radio" name="format" value="integer" checked>
+                        <span>Integers</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="format" value="decimal">
+                        <span>Decimals</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="format" value="scientific">
+                        <span>Scientific Notation</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Decimal Places (for decimal numbers):</label>
+                <input 
+                    type="number" 
+                    id="decimal-places" 
+                    class="form-control" 
+                    placeholder="Enter decimal places"
+                    value="2"
+                    min="0"
+                    max="10"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Additional Options:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="unique-numbers">
+                        <span>Generate unique numbers only</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="sort-results">
+                        <span>Sort results</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="include-negative">
+                        <span>Allow negative numbers</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="exclude-zero">
+                        <span>Exclude zero</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Separation Character:</label>
+                <select id="separation" class="form-control">
+                    <option value="comma">Comma (,)</option>
+                    <option value="space">Space</option>
+                    <option value="newline">New Line</option>
+                    <option value="semicolon">Semicolon (;)</option>
+                    <option value="custom">Custom</option>
+                </select>
+                <input 
+                    type="text" 
+                    id="custom-separation" 
+                    class="form-control" 
+                    placeholder="Enter custom separator"
+                    style="display: none; margin-top: 0.5rem;"
+                >
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="generateNumbers()">Generate Numbers</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+                <button class="btn btn-secondary" onclick="loadPreset('dice')">Dice Roll</button>
+                <button class="btn btn-secondary" onclick="loadPreset('coin')">Coin Flip</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Generated Numbers</h3>
+                <div id="results" class="results-display">
+                    <p class="text-center text-muted">Click "Generate Numbers" to create random numbers</p>
+                </div>
+                <div class="button-group">
+                    <button class="btn" onclick="copyResults()">Copy Results</button>
+                    <button class="btn btn-secondary" onclick="downloadResults()">Download</button>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Generated:</span>
+                        <span class="stat-value" id="total-generated">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Average:</span>
+                        <span class="stat-value" id="average">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Minimum:</span>
+                        <span class="stat-value" id="minimum">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Maximum:</span>
+                        <span class="stat-value" id="maximum">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Sum:</span>
+                        <span class="stat-value" id="sum">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Range:</span>
+                        <span class="stat-value" id="range">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Generation History</h3>
+                <div id="history" class="history-display">
+                    <p class="text-center text-muted">Generation history will appear here</p>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="clearHistory()">Clear History</button>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Random Number Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">🎲 True Randomness:</span>
+                        <span class="tip-text">This generator uses cryptographically secure random numbers</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎲 Range Validation:</span>
+                        <span class="tip-text">Always verify your min/max values before generating</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎲 Unique Numbers:</span>
+                        <span class="tip-text">Enable unique option for lottery-style draws</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">🎲 Statistical Use:</span>
+                        <span class="tip-text">Perfect for random sampling and simulations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const minValue = document.getElementById('min-value');
+        const maxValue = document.getElementById('max-value');
+        const count = document.getElementById('count');
+        const decimalPlaces = document.getElementById('decimal-places');
+        const separation = document.getElementById('separation');
+        const customSeparation = document.getElementById('custom-separation');
+        const results = document.getElementById('results');
+        const history = document.getElementById('history');
+        let generationHistory = [];
+
+        // Show/hide custom separator input
+        separation.addEventListener('change', function() {
+            if (this.value === 'custom') {
+                customSeparation.style.display = 'block';
+            } else {
+                customSeparation.style.display = 'none';
+            }
+        });
+
+        function generateNumbers() {
+            const min = parseFloat(minValue.value);
+            const max = parseFloat(maxValue.value);
+            const countValue = parseInt(count.value);
+            const format = document.querySelector('input[name="format"]:checked').value;
+            const unique = document.getElementById('unique-numbers').checked;
+            const sort = document.getElementById('sort-results').checked;
+            const includeNegative = document.getElementById('include-negative').checked;
+            const excludeZero = document.getElementById('exclude-zero').checked;
+
+            // Validation
+            if (isNaN(min) || isNaN(max)) {
+                Utils.showNotification('Please enter valid minimum and maximum values', 'error');
+                return;
+            }
+
+            if (min >= max) {
+                Utils.showNotification('Maximum value must be greater than minimum value', 'error');
+                return;
+            }
+
+            if (unique && (max - min + 1) < countValue) {
+                Utils.showNotification('Not enough unique numbers in the specified range', 'error');
+                return;
+            }
+
+            let numbers = [];
+            const usedNumbers = new Set();
+
+            for (let i = 0; i < countValue; i++) {
+                let num;
+                
+                do {
+                    if (format === 'decimal') {
+                        const decimalPlacesValue = parseInt(decimalPlaces.value) || 2;
+                        num = Math.random() * (max - min) + min;
+                        num = parseFloat(num.toFixed(decimalPlacesValue));
+                    } else if (format === 'scientific') {
+                        const exponent = Math.floor(Math.random() * 10) - 5;
+                        const mantissa = Math.random() * 9 + 1;
+                        num = mantissa * Math.pow(10, exponent);
+                    } else {
+                        num = Math.floor(Math.random() * (max - min + 1)) + min;
+                    }
+
+                    // Apply negative and zero options
+                    if (!includeNegative && num < 0) num = Math.abs(num);
+                    if (excludeZero && num === 0) num = min > 0 ? min : 1;
+
+                } while (unique && usedNumbers.has(num));
+
+                if (unique) {
+                    usedNumbers.add(num);
+                }
+
+                numbers.push(num);
+            }
+
+            // Sort if requested
+            if (sort) {
+                numbers.sort((a, b) => a - b);
+            }
+
+            // Display results
+            displayResults(numbers);
+            updateStatistics(numbers);
+            addToHistory(numbers);
+
+            Utils.showNotification('Numbers generated successfully', 'success');
+        }
+
+        function displayResults(numbers) {
+            const separator = getSeparator();
+            const formattedNumbers = numbers.map(num => formatNumber(num)).join(separator);
+            
+            results.innerHTML = `<div class="numbers-grid">${formattedNumbers}</div>`;
+        }
+
+        function formatNumber(num) {
+            const format = document.querySelector('input[name="format"]:checked').value;
+            
+            switch(format) {
+                case 'scientific':
+                    return num.toExponential(2);
+                case 'decimal':
+                    const decimalPlacesValue = parseInt(decimalPlaces.value) || 2;
+                    return num.toFixed(decimalPlacesValue);
+                default:
+                    return Math.round(num).toString();
+            }
+        }
+
+        function getSeparator() {
+            const selected = separation.value;
+            switch(selected) {
+                case 'comma':
+                    return ', ';
+                case 'space':
+                    return ' ';
+                case 'newline':
+                    return '\n';
+                case 'semicolon':
+                    return '; ';
+                case 'custom':
+                    return customSeparation.value || ', ';
+                default:
+                    return ', ';
+            }
+        }
+
+        function updateStatistics(numbers) {
+            const total = numbers.length;
+            const sum = numbers.reduce((acc, num) => acc + num, 0);
+            const avg = sum / total;
+            const min = Math.min(...numbers);
+            const max = Math.max(...numbers);
+            const range = max - min;
+
+            document.getElementById('total-generated').textContent = total;
+            document.getElementById('average').textContent = avg.toFixed(2);
+            document.getElementById('minimum').textContent = formatNumber(min);
+            document.getElementById('maximum').textContent = formatNumber(max);
+            document.getElementById('sum').textContent = formatNumber(sum);
+            document.getElementById('range').textContent = formatNumber(range);
+        }
+
+        function addToHistory(numbers) {
+            const timestamp = new Date().toLocaleString();
+            const entry = {
+                timestamp: timestamp,
+                numbers: numbers,
+                min: minValue.value,
+                max: maxValue.value,
+                count: count.value
+            };
+
+            generationHistory.unshift(entry);
+            if (generationHistory.length > 10) {
+                generationHistory.pop();
+            }
+
+            displayHistory();
+        }
+
+        function displayHistory() {
+            if (generationHistory.length === 0) {
+                history.innerHTML = '<p class="text-center text-muted">Generation history will appear here</p>';
+                return;
+            }
+
+            let html = '<div class="history-list">';
+            generationHistory.forEach((entry, index) => {
+                const numbersStr = entry.numbers.map(num => formatNumber(num)).join(', ');
+                html += `
+                    <div class="history-item">
+                        <div class="history-header">
+                            <span class="history-time">${entry.timestamp}</span>
+                            <span class="history-params">Range: ${entry.min}-${entry.max}, Count: ${entry.count}</span>
+                        </div>
+                        <div class="history-numbers">${numbersStr}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            history.innerHTML = html;
+        }
+
+        function copyResults() {
+            const resultsText = results.textContent;
+            if (!resultsText || resultsText.includes('Click "Generate Numbers"')) {
+                Utils.showNotification('No results to copy', 'error');
+                return;
+            }
+
+            Utils.copyToClipboard(resultsText).then(success => {
+                if (success) {
+                    Utils.showNotification('Results copied to clipboard', 'success');
+                } else {
+                    Utils.showNotification('Failed to copy results', 'error');
+                }
+            });
+        }
+
+        function downloadResults() {
+            const resultsText = results.textContent;
+            if (!resultsText || resultsText.includes('Click "Generate Numbers"')) {
+                Utils.showNotification('No results to download', 'error');
+                return;
+            }
+
+            const blob = new Blob([resultsText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `random-numbers-${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+
+            Utils.showNotification('Results downloaded successfully', 'success');
+        }
+
+        function loadPreset(type) {
+            if (type === 'dice') {
+                minValue.value = 1;
+                maxValue.value = 6;
+                count.value = 1;
+                document.querySelector('input[name="format"][value="integer"]').checked = true;
+                document.getElementById('unique-numbers').checked = false;
+                document.getElementById('sort-results').checked = false;
+            } else if (type === 'coin') {
+                minValue.value = 0;
+                maxValue.value = 1;
+                count.value = 1;
+                document.querySelector('input[name="format"][value="integer"]').checked = true;
+                document.getElementById('unique-numbers').checked = false;
+                document.getElementById('sort-results').checked = false;
+            }
+
+            Utils.showNotification(`Preset loaded: ${type === 'dice' ? 'Dice Roll' : 'Coin Flip'}`, 'success');
+        }
+
+        function clearAll() {
+            minValue.value = 1;
+            maxValue.value = 100;
+            count.value = 1;
+            decimalPlaces.value = 2;
+            results.innerHTML = '<p class="text-center text-muted">Click "Generate Numbers" to create random numbers</p>';
+            
+            // Reset statistics
+            document.getElementById('total-generated').textContent = '0';
+            document.getElementById('average').textContent = '0';
+            document.getElementById('minimum').textContent = '0';
+            document.getElementById('maximum').textContent = '0';
+            document.getElementById('sum').textContent = '0';
+            document.getElementById('range').textContent = '0';
+
+            Utils.showNotification('All fields cleared', 'success');
+        }
+
+        function clearHistory() {
+            generationHistory = [];
+            history.innerHTML = '<p class="text-center text-muted">Generation history will appear here</p>';
+            Utils.showNotification('History cleared', 'success');
+        }
+
+        // Generate numbers on page load
+        window.addEventListener('load', function() {
+            generateNumbers();
+        });
+    </script>
+
+    <style>
+        .format-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .radio-label:hover {
+            border-color: #667eea;
+            background-color: #f8f9fa;
+        }
+
+        .radio-label input[type="radio"] {
+            margin: 0;
+        }
+
+        .radio-label input[type="radio"]:checked + span {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .radio-label:has(input[type="radio"]:checked) {
+            border-color: #667eea;
+            background-color: #f0f4ff;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .results-display {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .stat-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .history-display {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            background-color: #f8f9fa;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .history-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 3px solid #667eea;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .history-time {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .history-params {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .history-numbers {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .format-options {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound Interest Calculator - Free Online Compound Interest Tool</title>
+    <meta name="description" content="Free online compound interest calculator. Calculate compounded returns over time with flexible compounding periods. Perfect for investment planning.">
+    <meta name="keywords" content="compound interest calculator, investment calculator, savings calculator, financial calculator, ROI calculator, online compound interest">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/compound-interest-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Compound Interest Calculator</h1>
+            <p>Calculates compounded returns over time with flexible compounding periods</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="principal">Initial Investment ($):</label>
+                <input 
+                    type="number" 
+                    id="principal" 
+                    class="form-control" 
+                    placeholder="Enter initial investment amount"
+                    step="0.01"
+                    min="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="rate">Annual Interest Rate (%):</label>
+                <input 
+                    type="number" 
+                    id="rate" 
+                    class="form-control" 
+                    placeholder="Enter annual interest rate"
+                    step="0.01"
+                    min="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="time">Investment Period:</label>
+                <div class="time-inputs">
+                    <input 
+                        type="number" 
+                        id="time-value" 
+                        class="form-control" 
+                        placeholder="Enter time value"
+                        step="0.01"
+                        min="0"
+                    >
+                    <select id="time-unit" class="form-control">
+                        <option value="years">Years</option>
+                        <option value="months">Months</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="compound-frequency">Compounding Frequency:</label>
+                <select id="compound-frequency" class="form-control">
+                    <option value="1">Annually (1x/year)</option>
+                    <option value="2">Semi-Annually (2x/year)</option>
+                    <option value="4">Quarterly (4x/year)</option>
+                    <option value="12" selected>Monthly (12x/year)</option>
+                    <option value="52">Weekly (52x/year)</option>
+                    <option value="365">Daily (365x/year)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="monthly-contribution">Monthly Contribution ($):</label>
+                <input 
+                    type="number" 
+                    id="monthly-contribution" 
+                    class="form-control" 
+                    placeholder="Enter monthly contribution (optional)"
+                    step="0.01"
+                    min="0"
+                    value="0"
+                >
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="calculateCompoundInterest()">Calculate Returns</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+                <button class="btn btn-secondary" onclick="loadExample()">Load Example</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Investment Results</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-label">Initial Investment:</span>
+                        <span class="result-value" id="result-principal">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Contributions:</span>
+                        <span class="result-value" id="result-contributions">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Earned:</span>
+                        <span class="result-value" id="result-interest">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Final Value:</span>
+                        <span class="result-value" id="result-total">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Return:</span>
+                        <span class="result-value" id="result-return">0.00%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Annualized Return:</span>
+                        <span class="result-value" id="result-annualized">0.00%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Yearly Breakdown</h3>
+                <div id="yearly-breakdown" class="breakdown-display">
+                    <p class="text-center text-muted">Yearly breakdown will appear here</p>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Formula Explanation</h3>
+                <div class="formula-display">
+                    <div class="formula-item">
+                        <span class="formula-title">Compound Interest Formula:</span>
+                        <span class="formula-text">A = P(1 + r/n)^(nt)</span>
+                    </div>
+                    <div class="formula-item">
+                        <span class="formula-title">With Monthly Contributions:</span>
+                        <span class="formula-text">A = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]</span>
+                    </div>
+                    <div class="formula-variables">
+                        <div class="variable">A = Final Amount</div>
+                        <div class="variable">P = Principal (Initial Investment)</div>
+                        <div class="variable">r = Annual Interest Rate (as decimal)</div>
+                        <div class="variable">n = Number of times interest compounded per year</div>
+                        <div class="variable">t = Time in years</div>
+                        <div class="variable">PMT = Monthly Payment/Contribution</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Investment Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">📈 Start Early:</span>
+                        <span class="tip-text">The earlier you start, the more time compound interest works for you</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📈 Regular Contributions:</span>
+                        <span class="tip-text">Consistent monthly contributions significantly boost returns</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📈 Higher Frequency:</span>
+                        <span class="tip-text">More frequent compounding generates higher returns</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📈 Reinvest Returns:</span>
+                        <span class="tip-text">Reinvesting dividends and returns accelerates growth</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateCompoundInterest() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const rate = parseFloat(document.getElementById('rate').value);
+            const timeValue = parseFloat(document.getElementById('time-value').value);
+            const timeUnit = document.getElementById('time-unit').value;
+            const compoundFrequency = parseInt(document.getElementById('compound-frequency').value);
+            const monthlyContribution = parseFloat(document.getElementById('monthly-contribution').value) || 0;
+            
+            if (isNaN(principal) || isNaN(rate) || isNaN(timeValue)) {
+                Utils.showNotification('Please enter valid numbers for all required fields', 'error');
+                return;
+            }
+            
+            if (principal < 0 || rate < 0 || timeValue < 0 || monthlyContribution < 0) {
+                Utils.showNotification('Values cannot be negative', 'error');
+                return;
+            }
+            
+            // Convert time to years
+            let timeInYears;
+            switch (timeUnit) {
+                case 'years':
+                    timeInYears = timeValue;
+                    break;
+                case 'months':
+                    timeInYears = timeValue / 12;
+                    break;
+            }
+            
+            // Calculate compound interest
+            const rateDecimal = rate / 100;
+            const finalValue = calculateCompoundValue(principal, rateDecimal, timeInYears, compoundFrequency, monthlyContribution);
+            const totalContributions = monthlyContribution * 12 * timeInYears;
+            const interestEarned = finalValue - principal - totalContributions;
+            const totalReturn = ((finalValue - principal - totalContributions) / (principal + totalContributions)) * 100;
+            
+            // Calculate annualized return
+            const annualizedReturn = calculateAnnualizedReturn(principal, finalValue, timeInYears);
+            
+            // Update results
+            document.getElementById('result-principal').textContent = formatCurrency(principal);
+            document.getElementById('result-contributions').textContent = formatCurrency(totalContributions);
+            document.getElementById('result-interest').textContent = formatCurrency(interestEarned);
+            document.getElementById('result-total').textContent = formatCurrency(finalValue);
+            document.getElementById('result-return').textContent = totalReturn.toFixed(2) + '%';
+            document.getElementById('result-annualized').textContent = annualizedReturn.toFixed(2) + '%';
+            
+            // Generate yearly breakdown
+            generateYearlyBreakdown(principal, rate, timeInYears, compoundFrequency, monthlyContribution);
+            
+            Utils.showNotification('Compound interest calculated successfully', 'success');
+        }
+
+        function calculateCompoundValue(principal, rate, years, compoundFrequency, monthlyContribution) {
+            if (monthlyContribution === 0) {
+                // Simple compound interest formula
+                return principal * Math.pow(1 + rate / compoundFrequency, compoundFrequency * years);
+            } else {
+                // Compound interest with monthly contributions
+                const monthlyRate = rate / 12;
+                const totalMonths = years * 12;
+                
+                // Future value of principal
+                const principalFuture = principal * Math.pow(1 + rate / compoundFrequency, compoundFrequency * years);
+                
+                // Future value of monthly contributions
+                let contributionFuture;
+                if (rate === 0) {
+                    contributionFuture = monthlyContribution * totalMonths;
+                } else {
+                    contributionFuture = monthlyContribution * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate);
+                }
+                
+                return principalFuture + contributionFuture;
+            }
+        }
+
+        function calculateAnnualizedReturn(principal, finalValue, years) {
+            if (years === 0 || principal === 0) return 0;
+            return (Math.pow(finalValue / principal, 1 / years) - 1) * 100;
+        }
+
+        function generateYearlyBreakdown(principal, rate, totalYears, compoundFrequency, monthlyContribution) {
+            const breakdownContainer = document.getElementById('yearly-breakdown');
+            
+            if (totalYears <= 0) {
+                breakdownContainer.innerHTML = '<p class="text-center text-muted">No yearly breakdown available</p>';
+                return;
+            }
+            
+            let html = '<div class="breakdown-table"><table class="table"><thead><tr><th>Year</th><th>Principal</th><th>Contributions</th><th>Interest</th><th>Balance</th></tr></thead><tbody>';
+            
+            const rateDecimal = rate / 100;
+            let currentBalance = principal;
+            const years = Math.ceil(totalYears);
+            
+            for (let year = 1; year <= years; year++) {
+                const yearStartBalance = currentBalance;
+                const contributionsForYear = year <= totalYears ? monthlyContribution * 12 : 0;
+                const yearEndBalance = calculateCompoundValue(yearStartBalance, rateDecimal, 1, compoundFrequency, monthlyContribution);
+                const interestForYear = yearEndBalance - yearStartBalance - contributionsForYear;
+                
+                currentBalance = yearEndBalance;
+                
+                html += `
+                    <tr>
+                        <td>Year ${year}</td>
+                        <td>${formatCurrency(yearStartBalance)}</td>
+                        <td>${formatCurrency(contributionsForYear)}</td>
+                        <td>${formatCurrency(interestForYear)}</td>
+                        <td>${formatCurrency(yearEndBalance)}</td>
+                    </tr>
+                `;
+            }
+            
+            html += '</tbody></table></div>';
+            breakdownContainer.innerHTML = html;
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function clearAll() {
+            document.getElementById('principal').value = '';
+            document.getElementById('rate').value = '';
+            document.getElementById('time-value').value = '';
+            document.getElementById('time-unit').value = 'years';
+            document.getElementById('compound-frequency').value = '12';
+            document.getElementById('monthly-contribution').value = '0';
+            
+            document.getElementById('result-principal').textContent = '$0.00';
+            document.getElementById('result-contributions').textContent = '$0.00';
+            document.getElementById('result-interest').textContent = '$0.00';
+            document.getElementById('result-total').textContent = '$0.00';
+            document.getElementById('result-return').textContent = '0.00%';
+            document.getElementById('result-annualized').textContent = '0.00%';
+            document.getElementById('yearly-breakdown').innerHTML = '<p class="text-center text-muted">Yearly breakdown will appear here</p>';
+            
+            Utils.showNotification('All fields cleared', 'success');
+        }
+
+        function loadExample() {
+            document.getElementById('principal').value = '10000';
+            document.getElementById('rate').value = '7.5';
+            document.getElementById('time-value').value = '10';
+            document.getElementById('time-unit').value = 'years';
+            document.getElementById('compound-frequency').value = '12';
+            document.getElementById('monthly-contribution').value = '500';
+            
+            calculateCompoundInterest();
+            Utils.showNotification('Example loaded with calculations', 'success');
+        }
+
+        // Real-time calculation
+        document.getElementById('principal').addEventListener('input', debounceCalculation);
+        document.getElementById('rate').addEventListener('input', debounceCalculation);
+        document.getElementById('time-value').addEventListener('input', debounceCalculation);
+        document.getElementById('time-unit').addEventListener('change', calculateCompoundInterest);
+        document.getElementById('compound-frequency').addEventListener('change', calculateCompoundInterest);
+        document.getElementById('monthly-contribution').addEventListener('input', debounceCalculation);
+
+        let debounceTimer;
+        function debounceCalculation() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                const principal = document.getElementById('principal').value;
+                const rate = document.getElementById('rate').value;
+                const timeValue = document.getElementById('time-value').value;
+                
+                if (principal && rate && timeValue) {
+                    calculateCompoundInterest();
+                }
+            }, 500);
+        }
+
+        // Load example on page load
+        window.addEventListener('load', function() {
+            loadExample();
+        });
+    </script>
+
+    <style>
+        .time-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .breakdown-display {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            background-color: white;
+        }
+
+        .breakdown-table {
+            width: 100%;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+        }
+
+        .table th {
+            background-color: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .table tr:hover {
+            background-color: #e8f0ff;
+        }
+
+        .formula-display {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .formula-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .formula-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .formula-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .formula-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #333;
+            background-color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            display: inline-block;
+            word-break: break-all;
+        }
+
+        .formula-variables {
+            margin-top: 0.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .variable {
+            background-color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .time-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .formula-variables {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

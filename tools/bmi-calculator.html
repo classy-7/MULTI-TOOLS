@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - Free Online Body Mass Index Calculator</title>
+    <meta name="description" content="Free online BMI calculator. Calculate your Body Mass Index with health categories and personalized recommendations. Fast, accurate, and easy to use.">
+    <meta name="keywords" content="BMI calculator, body mass index, BMI calculation, healthy weight, weight calculator, health calculator">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/bmi-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>BMI Calculator</h1>
+            <p>Calculate your Body Mass Index with health categories</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="height">Height:</label>
+                <div class="input-group">
+                    <input 
+                        type="number" 
+                        id="height" 
+                        class="form-control" 
+                        placeholder="Enter height"
+                        step="0.1"
+                        min="50"
+                        max="300"
+                    >
+                    <select id="height-unit" class="form-control">
+                        <option value="cm">Centimeters</option>
+                        <option value="ft">Feet/Inches</option>
+                    </select>
+                </div>
+                <div id="height-inputs" style="display: none;">
+                    <div class="height-row">
+                        <input 
+                            type="number" 
+                            id="feet" 
+                            class="form-control" 
+                            placeholder="Feet"
+                            min="1"
+                            max="8"
+                        >
+                        <input 
+                            type="number" 
+                            id="inches" 
+                            class="form-control" 
+                            placeholder="Inches"
+                            min="0"
+                            max="11"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="weight">Weight:</label>
+                <div class="input-group">
+                    <input 
+                        type="number" 
+                        id="weight" 
+                        class="form-control" 
+                        placeholder="Enter weight"
+                        step="0.1"
+                        min="20"
+                        max="500"
+                    >
+                    <select id="weight-unit" class="form-control">
+                        <option value="kg">Kilograms</option>
+                        <option value="lbs">Pounds</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age (optional):</label>
+                <input 
+                    type="number" 
+                    id="age" 
+                    class="form-control" 
+                    placeholder="Enter age"
+                    min="1"
+                    max="120"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Gender (optional):</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="male">
+                        <span>Male</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="female">
+                        <span>Female</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="other">
+                        <span>Other</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="calculateBMI()">Calculate BMI</button>
+                <button class="btn btn-secondary" onclick="clearForm()">Clear</button>
+            </div>
+
+            <div id="bmi-result" class="result-box" style="display: none;">
+                <h3>Your BMI Results</h3>
+                <div class="bmi-display">
+                    <div class="bmi-value" id="bmi-value">0.0</div>
+                    <div class="bmi-category" id="bmi-category">Category</div>
+                </div>
+                
+                <div class="bmi-gauge">
+                    <div class="gauge-container">
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" id="gauge-fill"></div>
+                        </div>
+                        <div class="gauge-labels">
+                            <span class="label-underweight">Underweight</span>
+                            <span class="label-normal">Normal</span>
+                            <span class="label-overweight">Overweight</span>
+                            <span class="label-obese">Obese</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <div class="result-item">
+                        <span class="result-label">Height:</span>
+                        <span class="result-value" id="result-height">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Weight:</span>
+                        <span class="result-value" id="result-weight">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">BMI:</span>
+                        <span class="result-value" id="result-bmi">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Category:</span>
+                        <span class="result-value" id="result-category">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Health Risk:</span>
+                        <span class="result-value" id="health-risk">-</span>
+                    </div>
+                </div>
+
+                <div class="recommendations" id="recommendations">
+                    <h4>Health Recommendations</h4>
+                    <div id="recommendation-text"></div>
+                </div>
+
+                <div class="ideal-weight" id="ideal-weight">
+                    <h4>Ideal Weight Range</h4>
+                    <div id="ideal-weight-range"></div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>BMI Categories</h3>
+                <div class="bmi-categories">
+                    <div class="category-item underweight">
+                        <div class="category-range">Below 18.5</div>
+                        <div class="category-name">Underweight</div>
+                    </div>
+                    <div class="category-item normal">
+                        <div class="category-range">18.5 - 24.9</div>
+                        <div class="category-name">Normal Weight</div>
+                    </div>
+                    <div class="category-item overweight">
+                        <div class="category-range">25.0 - 29.9</div>
+                        <div class="category-name">Overweight</div>
+                    </div>
+                    <div class="category-item obese">
+                        <div class="category-range">30.0 and above</div>
+                        <div class="category-name">Obese</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>BMI History</h3>
+                <div id="bmi-history">
+                    <p class="text-center text-muted">No BMI calculations yet</p>
+                </div>
+                <button class="btn btn-secondary" onclick="clearHistory()">Clear History</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // BMI Calculator functionality
+        const heightInput = document.getElementById('height');
+        const heightUnit = document.getElementById('height-unit');
+        const heightInputs = document.getElementById('height-inputs');
+        const feetInput = document.getElementById('feet');
+        const inchesInput = document.getElementById('inches');
+        const weightInput = document.getElementById('weight');
+        const weightUnit = document.getElementById('weight-unit');
+        const ageInput = document.getElementById('age');
+        const bmiResult = document.getElementById('bmi-result');
+        const bmiValue = document.getElementById('bmi-value');
+        const bmiCategory = document.getElementById('bmi-category');
+        const gaugeFill = document.getElementById('gauge-fill');
+        const resultHeight = document.getElementById('result-height');
+        const resultWeight = document.getElementById('result-weight');
+        const resultBMI = document.getElementById('result-bmi');
+        const resultCategory = document.getElementById('result-category');
+        const healthRisk = document.getElementById('health-risk');
+        const recommendationText = document.getElementById('recommendation-text');
+        const idealWeightRange = document.getElementById('ideal-weight-range');
+        const bmiHistory = document.getElementById('bmi-history');
+
+        let bmiHistoryArray = [];
+
+        // Height unit change handler
+        heightUnit.addEventListener('change', function() {
+            if (this.value === 'ft') {
+                heightInput.style.display = 'none';
+                heightInputs.style.display = 'block';
+            } else {
+                heightInput.style.display = 'block';
+                heightInputs.style.display = 'none';
+            }
+        });
+
+        function getHeightInCm() {
+            if (heightUnit.value === 'cm') {
+                return parseFloat(heightInput.value) || 0;
+            } else {
+                const feet = parseFloat(feetInput.value) || 0;
+                const inches = parseFloat(inchesInput.value) || 0;
+                return (feet * 30.48) + (inches * 2.54);
+            }
+        }
+
+        function getHeightDisplay() {
+            if (heightUnit.value === 'cm') {
+                return `${heightInput.value} cm`;
+            } else {
+                const feet = feetInput.value || 0;
+                const inches = inchesInput.value || 0;
+                return `${feet}' ${inches}"`;
+            }
+        }
+
+        function getWeightInKg() {
+            const weight = parseFloat(weightInput.value) || 0;
+            if (weightUnit.value === 'kg') {
+                return weight;
+            } else {
+                return weight * 0.453592; // Convert pounds to kg
+            }
+        }
+
+        function getWeightDisplay() {
+            const weight = parseFloat(weightInput.value) || 0;
+            return `${weight} ${weightUnit.value}`;
+        }
+
+        function calculateBMI() {
+            const heightCm = getHeightInCm();
+            const weightKg = getWeightInKg();
+            
+            if (heightCm <= 0 || weightKg <= 0) {
+                Utils.showNotification('Please enter valid height and weight', 'error');
+                return;
+            }
+            
+            const heightM = heightCm / 100;
+            const bmi = weightKg / (heightM * heightM);
+            
+            displayResults(bmi);
+            addToHistory(bmi);
+        }
+
+        function getBMICategory(bmi) {
+            if (bmi < 18.5) {
+                return {
+                    name: 'Underweight',
+                    color: '#3498db',
+                    risk: 'Low',
+                    position: (bmi / 18.5) * 25
+                };
+            } else if (bmi < 25) {
+                return {
+                    name: 'Normal Weight',
+                    color: '#2ecc71',
+                    risk: 'Minimal',
+                    position: 25 + ((bmi - 18.5) / 6.5) * 25
+                };
+            } else if (bmi < 30) {
+                return {
+                    name: 'Overweight',
+                    color: '#f39c12',
+                    risk: 'Moderate',
+                    position: 50 + ((bmi - 25) / 5) * 25
+                };
+            } else {
+                return {
+                    name: 'Obese',
+                    color: '#e74c3c',
+                    risk: 'High',
+                    position: Math.min(75 + ((bmi - 30) / 10) * 25, 100)
+                };
+            }
+        }
+
+        function displayResults(bmi) {
+            const category = getBMICategory(bmi);
+            const heightCm = getHeightInCm();
+            const weightKg = getWeightInKg();
+            
+            // Update display
+            bmiValue.textContent = bmi.toFixed(1);
+            bmiCategory.textContent = category.name;
+            bmiCategory.style.color = category.color;
+            
+            // Update gauge
+            gaugeFill.style.width = `${category.position}%`;
+            gaugeFill.style.backgroundColor = category.color;
+            
+            // Update result details
+            resultHeight.textContent = getHeightDisplay();
+            resultWeight.textContent = getWeightDisplay();
+            resultBMI.textContent = `${bmi.toFixed(1)} kg/m²`;
+            resultCategory.textContent = category.name;
+            resultCategory.style.color = category.color;
+            healthRisk.textContent = category.risk;
+            healthRisk.style.color = category.color;
+            
+            // Update recommendations
+            updateRecommendations(bmi, category);
+            
+            // Update ideal weight range
+            updateIdealWeightRange(heightCm);
+            
+            // Show results
+            bmiResult.style.display = 'block';
+            
+            Utils.showNotification('BMI calculated successfully', 'success');
+        }
+
+        function updateRecommendations(bmi, category) {
+            let recommendations = '';
+            
+            switch(category.name) {
+                case 'Underweight':
+                    recommendations = `
+                        <p>Your BMI indicates you are underweight. Consider:</p>
+                        <ul>
+                            <li>Consulting with a healthcare provider for personalized advice</li>
+                            <li>Increasing caloric intake with nutrient-dense foods</li>
+                            <li>Incorporating strength training to build muscle mass</li>
+                            <li>Eating smaller, more frequent meals throughout the day</li>
+                        </ul>
+                    `;
+                    break;
+                case 'Normal Weight':
+                    recommendations = `
+                        <p>Congratulations! Your BMI is in the healthy range. To maintain:</p>
+                        <ul>
+                            <li>Continue regular physical activity (150+ minutes per week)</li>
+                            <li>Maintain a balanced diet with variety of nutrients</li>
+                            <li>Get adequate sleep (7-9 hours per night)</li>
+                            <li>Manage stress through healthy coping mechanisms</li>
+                        </ul>
+                    `;
+                    break;
+                case 'Overweight':
+                    recommendations = `
+                        <p>Your BMI indicates you are overweight. Consider:</p>
+                        <ul>
+                            <li>Creating a modest calorie deficit through diet and exercise</li>
+                            <li>Aiming for 150+ minutes of moderate-intensity exercise weekly</li>
+                            <li>Focusing on whole foods, fruits, vegetables, and lean proteins</li>
+                            <li>Setting realistic weight loss goals (1-2 pounds per week)</li>
+                            <li>Consulting with a healthcare provider for personalized guidance</li>
+                        </ul>
+                    `;
+                    break;
+                case 'Obese':
+                    recommendations = `
+                        <p>Your BMI indicates obesity. It's important to:</p>
+                        <ul>
+                            <li>Consult with a healthcare provider for comprehensive evaluation</li>
+                            <li>Consider working with a registered dietitian for meal planning</li>
+                            <li>Start with low-impact exercises and gradually increase intensity</li>
+                            <li>Focus on sustainable lifestyle changes rather than quick fixes</li>
+                            <li>Address any underlying health conditions with medical supervision</li>
+                        </ul>
+                    `;
+                    break;
+            }
+            
+            recommendationText.innerHTML = recommendations;
+        }
+
+        function updateIdealWeightRange(heightCm) {
+            const heightM = heightCm / 100;
+            const minWeight = 18.5 * heightM * heightM;
+            const maxWeight = 24.9 * heightM * heightM;
+            
+            idealWeightRange.innerHTML = `
+                <div class="weight-range">
+                    <div class="range-item">
+                        <span class="range-label">Minimum:</span>
+                        <span class="range-value">${minWeight.toFixed(1)} kg</span>
+                    </div>
+                    <div class="range-item">
+                        <span class="range-label">Maximum:</span>
+                        <span class="range-value">${maxWeight.toFixed(1)} kg</span>
+                    </div>
+                </div>
+                <p class="range-note">This is based on the healthy BMI range of 18.5-24.9</p>
+            `;
+        }
+
+        function addToHistory(bmi) {
+            const category = getBMICategory(bmi);
+            const timestamp = new Date().toLocaleString();
+            
+            bmiHistoryArray.unshift({
+                bmi: bmi.toFixed(1),
+                category: category.name,
+                height: getHeightDisplay(),
+                weight: getWeightDisplay(),
+                timestamp: timestamp
+            });
+            
+            // Keep only last 10 entries
+            if (bmiHistoryArray.length > 10) {
+                bmiHistoryArray = bmiHistoryArray.slice(0, 10);
+            }
+            
+            updateHistoryDisplay();
+            saveHistory();
+        }
+
+        function updateHistoryDisplay() {
+            if (bmiHistoryArray.length === 0) {
+                bmiHistory.innerHTML = '<p class="text-center text-muted">No BMI calculations yet</p>';
+                return;
+            }
+            
+            let html = '<div class="history-list">';
+            bmiHistoryArray.forEach((entry, index) => {
+                const category = getBMICategory(parseFloat(entry.bmi));
+                html += `
+                    <div class="history-item">
+                        <div class="history-bmi">BMI: ${entry.bmi}</div>
+                        <div class="history-category" style="color: ${category.color}">${entry.category}</div>
+                        <div class="history-details">${entry.height} / ${entry.weight}</div>
+                        <div class="history-time">${entry.timestamp}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            bmiHistory.innerHTML = html;
+        }
+
+        function clearForm() {
+            heightInput.value = '';
+            feetInput.value = '';
+            inchesInput.value = '';
+            weightInput.value = '';
+            ageInput.value = '';
+            document.querySelectorAll('input[name="gender"]').forEach(radio => radio.checked = false);
+            bmiResult.style.display = 'none';
+            Utils.showNotification('Form cleared', 'success');
+        }
+
+        function clearHistory() {
+            bmiHistoryArray = [];
+            updateHistoryDisplay();
+            localStorage.removeItem('bmi-calculator-history');
+            Utils.showNotification('BMI history cleared', 'success');
+        }
+
+        function saveHistory() {
+            localStorage.setItem('bmi-calculator-history', JSON.stringify(bmiHistoryArray));
+        }
+
+        // Load history from localStorage
+        window.addEventListener('load', function() {
+            const savedHistory = localStorage.getItem('bmi-calculator-history');
+            if (savedHistory) {
+                bmiHistoryArray = JSON.parse(savedHistory);
+                updateHistoryDisplay();
+            }
+        });
+
+        // Auto-save history
+        setInterval(saveHistory, 5000);
+    </script>
+
+    <style>
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .input-group .form-control {
+            flex: 1;
+        }
+
+        .height-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .radio-label:hover {
+            background-color: #f8f9fa;
+        }
+
+        .radio-label input[type="radio"] {
+            width: auto;
+        }
+
+        .bmi-display {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .bmi-value {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .bmi-category {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .bmi-gauge {
+            margin: 2rem 0;
+        }
+
+        .gauge-container {
+            width: 100%;
+        }
+
+        .gauge-bar {
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(to right, 
+                #3498db 0%, #3498db 25%, 
+                #2ecc71 25%, #2ecc71 50%, 
+                #f39c12 50%, #f39c12 75%, 
+                #e74c3c 75%, #e74c3c 100%);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gauge-fill {
+            height: 100%;
+            width: 0%;
+            background: rgba(255, 255, 255, 0.3);
+            border-right: 3px solid #333;
+            transition: width 0.5s ease;
+        }
+
+        .gauge-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .bmi-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .category-item {
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .category-item.underweight {
+            background-color: #e3f2fd;
+            border-color: #3498db;
+        }
+
+        .category-item.normal {
+            background-color: #e8f5e8;
+            border-color: #2ecc71;
+        }
+
+        .category-item.overweight {
+            background-color: #fff3e0;
+            border-color: #f39c12;
+        }
+
+        .category-item.obese {
+            background-color: #ffebee;
+            border-color: #e74c3c;
+        }
+
+        .category-range {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 500;
+        }
+
+        .recommendations {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .recommendations h4 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .recommendations ul {
+            margin-left: 1.5rem;
+        }
+
+        .recommendations li {
+            margin-bottom: 0.5rem;
+        }
+
+        .ideal-weight {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .ideal-weight h4 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .weight-range {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .range-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .range-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .range-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .range-note {
+            font-size: 0.875rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: grid;
+            grid-template-columns: auto auto 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-bmi {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .history-category {
+            font-weight: 500;
+        }
+
+        .history-details {
+            color: #666;
+        }
+
+        .history-time {
+            font-size: 0.875rem;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .text-muted {
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .bmi-value {
+                font-size: 3rem;
+            }
+            
+            .weight-range {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .history-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .gauge-labels {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</body>
+</html>

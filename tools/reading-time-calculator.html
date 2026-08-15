@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Time Calculator - Free Online Reading Time Estimator</title>
+    <meta name="description" content="Free online reading time calculator. Estimate how long it takes to read your text. Perfect for bloggers, writers, and content creators.">
+    <meta name="keywords" content="reading time calculator, reading time estimator, text reading time, content analysis, reading speed, online reading calculator">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://YOUR_DOMAIN/tools/reading-time-calculator.html">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container">
+            <h1>Reading Time Calculator</h1>
+            <p>Estimate how long it takes to read your text based on average reading speeds</p>
+        </div>
+    </header>
+
+    <main class="tool-container">
+        <a href="../index.html" class="back-link">Back to Tools</a>
+        
+        <div class="tool-content">
+            <div class="form-group">
+                <label for="text-input">Enter Your Text:</label>
+                <textarea 
+                    id="text-input" 
+                    class="form-control" 
+                    placeholder="Type or paste your text here to calculate reading time..."
+                    rows="12"
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="reading-speed">Reading Speed:</label>
+                <select id="reading-speed" class="form-control">
+                    <option value="100">Very Slow (100 WPM)</option>
+                    <option value="150">Slow (150 WPM)</option>
+                    <option value="200" selected>Average (200 WPM)</option>
+                    <option value="250">Fast (250 WPM)</option>
+                    <option value="300">Very Fast (300 WPM)</option>
+                    <option value="400">Speed Reader (400 WPM)</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" onclick="calculateReadingTime()">Calculate Reading Time</button>
+                <button class="btn btn-secondary" onclick="clearText()">Clear</button>
+                <button class="btn btn-secondary" onclick="loadSample()">Load Sample</button>
+            </div>
+
+            <div class="result-box">
+                <h3>Reading Time Results</h3>
+                <div class="result-details">
+                    <div class="result-item">
+                        <span class="result-label">Total Words:</span>
+                        <span class="result-value" id="word-count">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Characters:</span>
+                        <span class="result-value" id="char-count">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Reading Time:</span>
+                        <span class="result-value" id="reading-time">0 minutes</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Speaking Time:</span>
+                        <span class="result-value" id="speaking-time">0 minutes</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Reading Time by Speed</h3>
+                <div class="speed-grid">
+                    <div class="speed-item">
+                        <span class="speed-label">Slow Reader (100 WPM):</span>
+                        <span class="speed-time" id="slow-time">0 min</span>
+                    </div>
+                    <div class="speed-item">
+                        <span class="speed-label">Average Reader (200 WPM):</span>
+                        <span class="speed-time" id="avg-time">0 min</span>
+                    </div>
+                    <div class="speed-item">
+                        <span class="speed-label">Fast Reader (300 WPM):</span>
+                        <span class="speed-time" id="fast-time">0 min</span>
+                    </div>
+                    <div class="speed-item">
+                        <span class="speed-label">Speed Reader (400 WPM):</span>
+                        <span class="speed-time" id="speed-time">0 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Content Analysis</h3>
+                <div class="analysis-grid">
+                    <div class="analysis-item">
+                        <span class="analysis-label">Sentences:</span>
+                        <span class="analysis-value" id="sentence-count">0</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="analysis-label">Paragraphs:</span>
+                        <span class="analysis-value" id="paragraph-count">0</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="analysis-label">Avg Words per Sentence:</span>
+                        <span class="analysis-value" id="avg-words-sentence">0</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="analysis-label">Avg Words per Paragraph:</span>
+                        <span class="analysis-value" id="avg-words-paragraph">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Reading Time Tips</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <span class="tip-title">📖 Optimal Length:</span>
+                        <span class="tip-text">Blog posts should take 3-5 minutes to read for best engagement</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📖 Mobile Reading:</span>
+                        <span class="tip-text">Mobile readers typically read 20% slower than desktop readers</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📖 Content Type:</span>
+                        <span class="tip-text">Technical content takes 25% longer to read than general content</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-title">📖 Comprehension:</span>
+                        <span class="tip-text">Reading slower improves comprehension and retention</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Multi-Tool Online. All rights reserved.</p>
+                <p>Free productivity tools for everyone</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const textInput = document.getElementById('text-input');
+        const readingSpeed = document.getElementById('reading-speed');
+        const wordCount = document.getElementById('word-count');
+        const charCount = document.getElementById('char-count');
+        const readingTime = document.getElementById('reading-time');
+        const speakingTime = document.getElementById('speaking-time');
+        const sentenceCount = document.getElementById('sentence-count');
+        const paragraphCount = document.getElementById('paragraph-count');
+        const avgWordsSentence = document.getElementById('avg-words-sentence');
+        const avgWordsParagraph = document.getElementById('avg-words-paragraph');
+
+        function calculateReadingTime() {
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                Utils.showNotification('Please enter some text to analyze', 'error');
+                return;
+            }
+
+            // Count words
+            const words = text.match(/\b\w+\b/g) || [];
+            const wordCountValue = words.length;
+
+            // Count characters
+            const charCountValue = text.length;
+
+            // Count sentences
+            const sentences = text.match(/[^.!?]+[.!?]+/g) || [];
+            const sentenceCountValue = sentences.length;
+
+            // Count paragraphs
+            const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0);
+            const paragraphCountValue = paragraphs.length;
+
+            // Calculate reading time based on selected speed
+            const selectedSpeed = parseInt(readingSpeed.value);
+            const readingTimeValue = Math.ceil(wordCountValue / selectedSpeed);
+
+            // Calculate speaking time (average speaking speed is 150 WPM)
+            const speakingTimeValue = Math.ceil(wordCountValue / 150);
+
+            // Calculate averages
+            const avgWordsSentenceValue = sentenceCountValue > 0 ? (wordCountValue / sentenceCountValue).toFixed(1) : 0;
+            const avgWordsParagraphValue = paragraphCountValue > 0 ? (wordCountValue / paragraphCountValue).toFixed(1) : 0;
+
+            // Update main results
+            wordCount.textContent = wordCountValue;
+            charCount.textContent = charCountValue;
+            readingTime.textContent = formatTime(readingTimeValue);
+            speakingTime.textContent = formatTime(speakingTimeValue);
+            sentenceCount.textContent = sentenceCountValue;
+            paragraphCount.textContent = paragraphCountValue;
+            avgWordsSentence.textContent = avgWordsSentenceValue;
+            avgWordsParagraph.textContent = avgWordsParagraphValue;
+
+            // Update speed grid
+            updateSpeedGrid(wordCountValue);
+
+            Utils.showNotification('Reading time calculated successfully', 'success');
+        }
+
+        function updateSpeedGrid(wordCount) {
+            const speeds = [
+                { wpm: 100, element: 'slow-time' },
+                { wpm: 200, element: 'avg-time' },
+                { wpm: 300, element: 'fast-time' },
+                { wpm: 400, element: 'speed-time' }
+            ];
+
+            speeds.forEach(speed => {
+                const time = Math.ceil(wordCount / speed.wpm);
+                document.getElementById(speed.element).textContent = formatTime(time);
+            });
+        }
+
+        function formatTime(minutes) {
+            if (minutes < 1) {
+                return 'Less than 1 minute';
+            } else if (minutes === 1) {
+                return '1 minute';
+            } else if (minutes < 60) {
+                return `${minutes} minutes`;
+            } else {
+                const hours = Math.floor(minutes / 60);
+                const remainingMinutes = minutes % 60;
+                if (remainingMinutes === 0) {
+                    return `${hours} hour${hours > 1 ? 's' : ''}`;
+                } else {
+                    return `${hours} hour${hours > 1 ? 's' : ''} ${remainingMinutes} minute${remainingMinutes > 1 ? 's' : ''}`;
+                }
+            }
+        }
+
+        function clearText() {
+            textInput.value = '';
+            wordCount.textContent = '0';
+            charCount.textContent = '0';
+            readingTime.textContent = '0 minutes';
+            speakingTime.textContent = '0 minutes';
+            sentenceCount.textContent = '0';
+            paragraphCount.textContent = '0';
+            avgWordsSentence.textContent = '0';
+            avgWordsParagraph.textContent = '0';
+            
+            // Clear speed grid
+            document.getElementById('slow-time').textContent = '0 min';
+            document.getElementById('avg-time').textContent = '0 min';
+            document.getElementById('fast-time').textContent = '0 min';
+            document.getElementById('speed-time').textContent = '0 min';
+            
+            Utils.showNotification('Text cleared', 'success');
+        }
+
+        function loadSample() {
+            const sampleText = `This is a sample text for calculating reading time. It contains approximately 100 words to demonstrate how the reading time calculator works. The tool analyzes your text and estimates how long it will take to read based on different reading speeds. This is useful for bloggers, writers, and content creators who want to optimize their content length. Reading time is an important factor in user engagement, as most readers prefer content that can be consumed quickly. By understanding reading time, you can better structure your articles and blog posts to match your audience's preferences. The calculator also provides insights into content structure, including word count, sentence count, and paragraph analysis.`;
+            
+            textInput.value = sampleText;
+            calculateReadingTime();
+            Utils.showNotification('Sample text loaded', 'success');
+        }
+
+        // Real-time calculation (debounced)
+        let debounceTimer;
+        textInput.addEventListener('input', function() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                if (textInput.value.trim()) {
+                    calculateReadingTime();
+                }
+            }, 500);
+        });
+
+        readingSpeed.addEventListener('change', function() {
+            if (textInput.value.trim()) {
+                calculateReadingTime();
+            }
+        });
+
+        // Load saved text from localStorage
+        window.addEventListener('load', function() {
+            const savedText = localStorage.getItem('reading-time-calculator-text');
+            if (savedText) {
+                textInput.value = savedText;
+                calculateReadingTime();
+            }
+        });
+
+        // Save text to localStorage
+        textInput.addEventListener('input', function() {
+            localStorage.setItem('reading-time-calculator-text', textInput.value);
+        });
+    </script>
+
+    <style>
+        .speed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .speed-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .speed-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .speed-time {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .analysis-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .analysis-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .analysis-value {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tip-item {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .speed-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>
